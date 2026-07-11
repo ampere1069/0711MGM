@@ -1,0 +1,3421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-family: 'Noto Sans TC', 'Noto Sans', sans-serif;
+      font-weight: 500;
+      color: #404040;
+      background: #ffffff;
+      scrollbar-color: #737373 #fdf7f1;
+      scrollbar-gutter: stable;
+      scroll-behavior: smooth;
+    }
+    * { scrollbar-width: thin; }
+    *::-webkit-scrollbar { width: 10px; height: 10px; }
+    *::-webkit-scrollbar-track { background: #fdf7f1; }
+    *::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#737373 0%,#404040 100%); border: 3px solid #fdf7f1; border-radius: 9999px; }
+    *::-webkit-scrollbar-thumb:hover { background: #404040; }
+    *::-webkit-scrollbar-corner { background: #fdf7f1; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { text-decoration: none; color: inherit; }
+    ul, ol { list-style: none; }
+    button { cursor: pointer; font-family: inherit; }
+    input, textarea { font-family: inherit; }
+    :root {
+      --void:        #03050a;
+      --deep:        #060911;
+      --surface:     #0b0f1a;
+      --surface-2:   #111725;
+      --surface-3:   #161d2e;
+      --border:      rgba(255,255,255,0.06);
+      --border-hi:   rgba(255,255,255,0.12);
+      --cyan:        #00c8ff;
+      --cyan-dim:    rgba(0,200,255,0.15);
+      --cyan-glow:   rgba(0,200,255,0.35);
+      --text-primary:   #f0f4ff;
+      --text-secondary: rgba(220,232,255,0.62);
+      --text-muted:     rgba(160,180,220,0.45);      --primary:     #24140B;
+      --primary-50:  #FDF7F1;
+      --primary-100: #FDE6CF;
+      --primary-500: #F5B87B;
+      --neutral:     #404040;
+      --neutral-0:   #ffffff;
+      --neutral-500: #737373;
+      --neutral-900: #1E1E1E;
+      --dark-60a:    rgb(0 0 0 / 60%);
+      --dark-40a:    rgb(0 0 0 / 40%);
+      --header-h: 60px;
+    }
+    @media (min-width: 768px) { :root { --header-h: 68px; } }
+    .container { max-width: 1296px; margin: 0 auto; padding: 0 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    /* 錨點導覽偏移修正（避免被 sticky header 蓋住） */
+    section[id], main[id] { scroll-margin-top: var(--header-h); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 9999px; padding: 12px 20px;
+      font-size: 14px; line-height: 1.5; font-weight: 500;
+      transition: background .2s, color .2s, border-color .2s; outline: none;
+    }
+    @media (min-width: 768px) { .btn { padding: 12px 24px; font-size: 16px; } }
+    .btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .btn-filled-neutral { background: #404040; color: #fff; border: none; }
+    .btn-filled-neutral:hover { background: #1E1E1E; }
+    .btn-outline-neutral { background: transparent; color: #404040; border: 1px solid #404040; }
+    .btn-outline-neutral:hover { background: #FDF7F1; }
+    .btn-filled-white { background: #ffffff; color: #404040; border: none; }
+    .btn-filled-white:hover { background: #FDF7F1; }
+    .btn-full { width: 100%; }
+    /* HEADER */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--primary-50);
+      padding: 8px 12px;
+      height: var(--header-h);
+    }
+    @media (min-width: 768px) { header { padding: 12px; } }
+    .nav-inner {
+      max-width: 1296px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; height: 100%;
+    }
+    .nav-desktop { display: none; gap: 24px; }
+    @media (min-width: 768px) { .nav-desktop { display: flex; } }
+    .nav-link { padding: 4px 12px; font-size: 16px; line-height: 1.5; font-weight: 500; transition: color .2s; }
+    .nav-link:hover { color: var(--primary); }
+    .hamburger {
+      display: flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 9999px; background: none; border: none;
+    }
+    @media (min-width: 768px) { .hamburger { display: none; } }
+    .hamburger.open { border: 1px solid #404040; }
+    .ham-icon { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 20px; height: 20px; }
+    .ham-icon span { display: block; height: 1px; background: #404040; }
+    .mobile-menu {
+      display: none; position: absolute; left: 0; right: 0;
+      background: var(--primary-50); padding: 12px 0; z-index: 50;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu ul { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .mobile-menu a { display: block; padding: 4px 12px; font-size: 14px; line-height: 1.5; font-weight: 500; transition: color .2s; }
+    .mobile-menu a:hover { color: var(--primary); }
+    .menu-overlay { display: none; position: fixed; inset: 0; top: var(--header-h); background: var(--dark-60a); z-index: 40; }
+    .menu-overlay.open { display: block; }
+/* ═══════════════════════════════════════════════
+       HERO — 全版影片 + Glassmorphism card
+       ═══════════════════════════════════════════════ */
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--void);
+      min-height: calc(100vh - var(--header-h)); height: calc(100vh - var(--header-h));
+      color: var(--text-primary);
+      isolation: isolate;
+    }
+    /* Video layer */
+    .home-video-layer { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #000; }
+    .home-video-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      will-change: transform, opacity, filter, clip-path;
+    }
+    /* Gradient overlay — darker vignette for better contrast */
+    .home-video-grad {
+      position: absolute; inset: 0; z-index: 6;
+      background:
+        linear-gradient(to right,  rgba(3,5,10,0.82) 0%, rgba(3,5,10,0.40) 42%, transparent 62%, rgba(3,5,10,0.55) 100%),
+        linear-gradient(to bottom, rgba(3,5,10,0.40) 0%, transparent 20%, transparent 55%, rgba(3,5,10,0.90) 100%);
+      pointer-events: none;
+    }
+    /* Noise grain layer for premium depth */
+    .home-video-grad::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    /* Scan beam — refined */
+    .home-scan-beam {
+      position: absolute; top: 0; left: -42%; z-index: 7;
+      width: 42%; height: 100%;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(0,200,255,0.04) 18%,
+        rgba(255,255,255,0.18) 50%,
+        rgba(0,200,255,0.04) 82%,
+        transparent 100%);
+      transform: skewX(-10deg);
+      pointer-events: none; opacity: 0;
+      will-change: left, opacity;
+    }
+    .home-flash-burst {
+      position: absolute; inset: 0; z-index: 8;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255,255,255,0.9) 0%, rgba(180,235,255,0.6) 40%, transparent 100%);
+      pointer-events: none; opacity: 0; mix-blend-mode: screen;
+    }
+    /* Stage — fixed 1920×1080 canvas */
+    .home-stage {
+      position: absolute; top: 0; left: 0; z-index: 10;
+      width: 1920px; height: 1080px;
+      transform-origin: top left;
+      overflow: hidden; pointer-events: none;
+    }
+    /* ── GLASS CARD — ui-styling: glassmorphism ── */
+    .home-glass-card {
+      position: absolute;
+      top: 50%; right: 160px;
+      transform: translateY(-50%) translateX(50px);
+      width: 640px;
+      padding: 56px 64px;
+      /* Glass layers */
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.055) 0%,
+        rgba(0,200,255,0.025) 100%
+      );
+      backdrop-filter: blur(32px) saturate(1.8);
+      -webkit-backdrop-filter: blur(32px) saturate(1.8);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-top-color: rgba(255,255,255,0.15);
+      border-left-color: rgba(255,255,255,0.12);
+      /* Subtle inner glow */
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.1),
+        inset 0 -1px 0 rgba(0,0,0,0.2),
+        0 32px 64px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(0,200,255,0.05);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .home-glass-tag-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 19px; margin-bottom: 32px;
+    }
+    .home-glass-logo {
+      height: 48px; width: auto; max-width: 220px;
+      object-fit: contain; flex-shrink: 0; opacity: 0;
+    }
+    .home-glass-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--cyan); opacity: 0;
+      font-weight: 400;
+    }
+    .home-glass-divider {
+      width: 56px; height: 1px;
+      background: linear-gradient(90deg, var(--cyan) 0%, rgba(0,200,255,0.15) 100%);
+      margin-bottom: 36px;
+      opacity: 0; transform: scaleX(0); transform-origin: left;
+      box-shadow: 0 0 8px rgba(0,200,255,0.4);
+    }
+    .home-glass-heading {
+      font-family: 'Syne', 'Noto Sans TC', sans-serif;
+      font-size: 44px; font-weight: 800;
+      color: #fff; line-height: 1.22;
+      margin-bottom: 28px; opacity: 0;
+      letter-spacing: -0.02em;
+    }
+    .home-glass-body {
+      font-size: 18px; color: var(--text-secondary);
+      line-height: 1.85; opacity: 0;
+      font-weight: 400;
+    }
+    /* Border beam SVG */
+    .card-border-beam-svg {
+      position: absolute; inset: -1px;
+      width: calc(100% + 2px); height: calc(100% + 2px);
+      pointer-events: none; z-index: 10; overflow: visible;
+    }
+    /* ── HERO COPY ── */
+    .home-copy {
+      position: absolute;
+      left: 160px; bottom: 200px;
+      max-width: 860px;
+      pointer-events: none;
+    }
+    .home-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 28px; opacity: 0;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .home-eyebrow::before {
+      content: '';
+      display: block; width: 32px; height: 1px;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+    .home-title {
+      font-family: 'Syne', 'Noto Sans TC', sans-serif;
+      font-size: 108px; font-weight: 800;
+      line-height: 0.92; letter-spacing: -4px;
+      color: #fff; margin-bottom: 36px; opacity: 0;
+    }
+    .home-title .accent { color: var(--cyan); }
+    .ht-line { display: block; }
+    .home-title .zh-line {
+      display: block; margin-top: 12px;
+      font-size: 68px; font-weight: 700;
+      line-height: 1.08; letter-spacing: -1px;
+      color: #fff; white-space: nowrap;
+    }
+    .home-actions { display: flex; gap: 16px; opacity: 0; pointer-events: auto; }
+    .home-btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 18px 44px; min-height: 56px;
+      background: var(--cyan); color: var(--void);
+      border: none; font-size: 14px; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      cursor: pointer; font-family: 'JetBrains Mono', inherit;
+      border-radius: 2px;
+      box-shadow: 0 0 24px rgba(0,200,255,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+      transition: box-shadow .25s, transform .15s, background .2s;
+      position: relative; overflow: hidden;
+    }
+    .home-btn-primary::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .home-btn-primary:hover {
+      background: #1ad4ff;
+      box-shadow: 0 0 40px rgba(0,200,255,0.6), inset 0 1px 0 rgba(255,255,255,0.3);
+      transform: translateY(-1px);
+    }
+    .home-btn-primary:active { transform: translateY(0); }
+    /* SKIP button */
+    .home-skip-btn {
+      position: absolute; right: 72px; bottom: 32px; z-index: 20;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.32);
+      padding: 8px 20px; min-height: 36px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+      cursor: pointer; opacity: 0; border-radius: 2px;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .home-skip-btn:hover {
+      border-color: rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.65);
+      background: rgba(255,255,255,0.06);
+    }
+    @media (max-width: 767px) {
+      .hero { min-height: 620px; height: calc(100vh - var(--header-h)); }
+      .home-stage { width: 1280px; height: 720px; }
+    }
+    .presentation-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 300px;
+      background-color: #c0121a;
+      background-image: url('https://i.urusai.cc/yimbx.png');
+      background-size: 100% 100%;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      padding: 6% 12px;
+    }
+    @media (min-width: 768px) { .presentation-cover { padding: 6% 48px; } }
+    .presentation-content {
+      max-width: 1296px; margin: 0 auto; width: 100%;
+      color: #ffffff; padding-left: 5%;
+    }
+    .presentation-dept-date {
+      margin-top: 40px; font-size: 32px; line-height: 1.8; font-weight: 500;
+    }
+    @keyframes tech-reveal-1 {
+      0%   { opacity: 0; filter: blur(20px); transform: scale(1.1) translateY(20px); letter-spacing: -0.1em; color: #a5f3fc; text-shadow: 0 0 20px #22d3ee, 0 0 40px #06b6d4; }
+      30%  { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); letter-spacing: 0.1em; color: #67e8f9; text-shadow: 0 0 15px #06b6d4; }
+      55%  { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); letter-spacing: 0.25em; color: #ffffff; text-shadow: none; }
+      80%  { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); letter-spacing: 0.25em; color: #ffffff; text-shadow: none; }
+      100% { opacity: 0; filter: blur(20px); transform: scale(1.1) translateY(20px); letter-spacing: -0.1em; color: #a5f3fc; text-shadow: 0 0 20px #22d3ee, 0 0 40px #06b6d4; }
+    }
+    @keyframes tech-reveal-2 {
+      0%   { opacity: 0; filter: blur(20px); transform: scale(1.1) translateY(20px); letter-spacing: -0.05em; color: #a5f3fc; text-shadow: 0 0 20px #22d3ee, 0 0 40px #06b6d4; }
+      30%  { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); letter-spacing: 0.02em; color: #67e8f9; text-shadow: 0 0 15px #06b6d4; }
+      55%  { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); letter-spacing: normal; color: #ffffff; text-shadow: none; }
+      80%  { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); letter-spacing: normal; color: #ffffff; text-shadow: none; }
+      100% { opacity: 0; filter: blur(20px); transform: scale(1.1) translateY(20px); letter-spacing: -0.05em; color: #a5f3fc; text-shadow: 0 0 20px #22d3ee, 0 0 40px #06b6d4; }
+    }
+    @keyframes led-sweep {
+      0%   { width: 0%; opacity: 0; }
+      15%  { opacity: 1; }
+      55%  { width: 100%; opacity: 1; }
+      75%  { width: 100%; opacity: 0; }
+      100% { width: 0%; opacity: 0; }
+    }
+    .tech-title-1 {
+      position: relative; width: fit-content;
+      opacity: 1; font-size: 72px; font-weight: 700; margin-bottom: 8px;
+    }
+    @media (min-width: 768px) { .tech-title-1 { font-size: 96px; } }
+    .tech-title-2 {
+      position: relative; width: fit-content;
+      opacity: 1; font-size: 60px; font-weight: 700; line-height: 1.1;
+    }
+    @media (min-width: 768px) { .tech-title-2 { font-size: 84px; } }
+    .tech-title-1::after, .tech-title-2::after {
+      content: ''; position: absolute; bottom: -8px; left: 0; width: 0%; height: 5px;
+      background: #22d3ee; border-radius: 3px;
+      box-shadow: 0 0 14px #22d3ee, 0 0 28px #06b6d4, 0 0 56px #0891b2; opacity: 1;
+    }
+    /* AGENDA —與 PRESENTATION 相同的全版背景呈現 */
+    .services-section > .container { width: 100%; }
+    .services-section {
+      position: relative;
+      width: 100%;
+      aspect-ratio: auto;
+      height: calc(100vh - var(--header-h));
+      min-height: 480px;
+      background-color: #1a0a05;
+      background-image: url('https://i.urusai.cc/z92QP.png');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 4% 12px;
+      color: var(--neutral-0);
+    }
+    @media (min-width: 768px) { .services-section { padding: 4% 48px; } }
+    .services-eyebrow { font-size: 14px; line-height: 1.5; font-weight: 700; color: #000000; }
+    @media (min-width: 768px) { .services-eyebrow { font-size: 16px; } }
+    .services-heading { font-size: 32px; line-height: 1.2; font-weight: 700; margin-bottom: 16px; color: #000000; text-shadow: none; }
+    @media (min-width: 768px) { .services-heading { font-size: 56px; margin-bottom: 24px; } }
+    @media (min-width: 1280px) { .services-heading { font-size: 72px; } }
+    .services-eyebrow, .services-heading { position: relative; top: -56px; }
+    .services-grid { display: grid; gap: 12px; grid-template-columns: repeat(6, 1fr); }
+    @media (min-width: 768px) { .services-grid { gap: 16px; } }
+    .agenda-train-stage {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 28px;
+      height: 92px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .agenda-track {
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      bottom: 20px;
+      height: 5px;
+      background: #0b1026;
+      border-radius: 9999px;
+    }
+    .agenda-track::after {
+      display: none;
+    }
+    .agenda-train {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      width: 250px;
+      max-width: 28vw;
+      height: auto;
+      transform-origin: 50% 70%;
+      filter: drop-shadow(0 5px 5px rgba(0,0,0,0.25));
+      animation: agenda-train-shuttle 10s linear infinite;
+    }
+    @keyframes agenda-train-shuttle {
+      0%   { transform: translateX(-18vw) scaleX(1); }
+      45%  { transform: translateX(calc(100vw - 230px)) scaleX(1); }
+      50%  { transform: translateX(calc(100vw - 230px)) scaleX(-1); }
+      95%  { transform: translateX(-18vw) scaleX(-1); }
+      100% { transform: translateX(-18vw) scaleX(1); }
+    }
+    @media (max-width: 767px) {
+      .services-eyebrow, .services-heading { top: -28px; }
+      .agenda-train-stage { bottom: 12px; height: 64px; }
+      .agenda-track { bottom: 12px; height: 4px; }
+      .agenda-track::after { top: -17px; width: 26px; height: 26px; border-width: 6px; }
+      .agenda-train { width: 160px; max-width: 42vw; bottom: 12px; }
+    }
+    .service-card {
+      display: block;
+      background: rgba(253, 247, 241, 0.88);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: var(--neutral);
+      padding: 16px 16px 60px; height: 100%; position: relative; transition: background .2s;
+    }
+    @media (min-width: 768px) { .service-card { padding: 24px 24px 72px; } }
+    .service-card:hover { background: rgba(253, 230, 207, 0.95); }
+    .service-card-eyebrow { font-size: 18px; font-weight: 700; line-height: 1.5; display: block; }
+    @media (min-width: 768px) { .service-card-eyebrow { font-size: 22px; } }
+    .service-card-title { font-size: 24px; font-weight: 700; line-height: 1.4; display: block; margin-top: 4px; }
+    @media (min-width: 768px) { .service-card-title { font-size: 27px; } }
+    .service-card-bottom { position: absolute; bottom: 16px; right: 16px; }
+    @media (min-width: 768px) { .service-card-bottom { bottom: 20px; right: 20px; } }
+    .service-card-arrow {
+      width: 44px; height: 44px; border-radius: 9999px; background: #404040;
+      display: flex; align-items: center; justify-content: center; transition: background .2s;
+    }
+    @media (min-width: 768px) { .service-card-arrow { width: 48px; height: 48px; } }
+    .service-card:hover .service-card-arrow { background: #1E1E1E; }
+    /* PROJECTS */
+    .projects-section { background: var(--primary-50); padding: 40px 12px; }
+    @media (min-width: 768px) { .projects-section { padding: 80px 12px; } }
+    .section-title-center { text-align: center; margin-bottom: 24px; }
+    @media (min-width: 768px) { .section-title-center { margin-bottom: 40px; } }
+    .section-eyebrow { font-size: 14px; font-weight: 700; line-height: 1.5; }
+    @media (min-width: 768px) { .section-eyebrow { font-size: 16px; } }
+    .section-heading { font-size: 40px; font-weight: 700; line-height: 1.2; }
+    @media (min-width: 768px) { .section-heading { font-size: 80px; } }
+    .projects-list { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 768px) { .projects-list { gap: 24px; } }
+    .projects-footer { display: flex; justify-content: center; margin-top: 24px; }
+    @media (min-width: 768px) { .projects-footer { margin-top: 40px; } }
+    /* ──一頁式內容區── */
+    .inline-content-wrap { width: 100%; }
+    .section-divider {
+      background: linear-gradient(90deg, var(--primary) 0%, #3a200e 100%);
+      color: #fff; padding: 18px 40px;
+      font-size: 26px; font-weight: 700; letter-spacing: 0.12em;
+      border-left: 6px solid var(--primary-500);
+    }
+    .inline-section-frame { width: 100%; overflow: hidden; }
+    .inline-section-frame iframe { width: 100%; border: none; display: block; }
+    .project-card {
+      display: flex; flex-direction: column-reverse;
+      height: 400px; background-size: cover; background-position: center;
+      padding: 16px; cursor: pointer;
+    }
+    @media (min-width: 768px) {
+      .project-card { flex-direction: row; align-items: center; padding: 28px; }
+    }
+    .project-card-content {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; text-align: center;
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 8px 32px 0 rgba(0,0,0,0.1);
+      border-radius: 16px; padding: 24px; width: 100%; font-size: 14px; color: #1a1a1a;
+    }
+    @media (min-width: 768px) { .project-card-content { max-width: 386px; padding: 40px; font-size: 16px; } }
+    .project-title { font-size: 20px; font-weight: 700; line-height: 1.5; text-shadow: 0 1px 2px rgba(255,255,255,0.5); }
+    @media (min-width: 768px) { .project-title { font-size: 24px; } }
+    /* BLOGS */
+    .blogs-section { background: var(--primary-50); padding: 40px 12px; }
+    @media (min-width: 768px) { .blogs-section { padding: 80px 12px; } }
+    .blogs-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    @media (min-width: 768px) { .blogs-header { margin-bottom: 40px; } }
+    .blogs-grid { display: none; gap: 24px; grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 768px) { .blogs-grid { display: grid; } }
+    .blog-card img { width: 100%; object-fit: cover; height: 150px; margin-bottom: 8px; }
+    @media (min-width: 768px) { .blog-card img { height: 240px; margin-bottom: 12px; } }
+    .blog-tags { display: flex; flex-wrap: wrap; font-size: 14px; line-height: 1.5; }
+    .blog-tags li:not(:last-child)::after { content: '·'; margin: 0 4px; }
+    .blog-title { font-size: 20px; font-weight: 700; line-height: 1.5; margin: 8px 0; }
+    @media (min-width: 768px) { .blog-title { font-size: 24px; margin: 12px 0; } }
+    .blog-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--neutral); white-space: nowrap; }
+    .blog-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (min-width: 1024px) { .blog-stats { gap: 24px; } }
+    .blog-stat { display: flex; align-items: center; gap: 4px; }
+    .blog-card { display: block; transition: opacity .2s; }
+    .blog-card:hover { opacity: .8; }
+    .blogs-scroll-mobile { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .blogs-scroll-mobile::-webkit-scrollbar { display: none; }
+    .blogs-scroll-mobile .blog-card { flex: 0 0 calc(71.4%); }
+    @media (min-width: 768px) { .blogs-scroll-mobile { display: none; } }
+    /* SERVICES mobile scroll */
+    .services-scroll-mobile { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .services-scroll-mobile::-webkit-scrollbar { display: none; }
+    .services-scroll-mobile .service-card { flex: 0 0 calc(71.4%); }
+    @media (min-width: 640px) { .services-scroll-mobile { display: none; } }
+    .services-grid { display: none; }
+    @media (min-width: 640px) { .services-grid { display: grid; } }
+    /* SUBSCRIPTION */
+    .subscription {
+      position: relative;
+      background-image: url('https://hex2026-mission2.pages.dev/img/common/mobile/subscription_bg.webp');
+      background-size: cover; background-position: center;
+    }
+    @media (min-width: 768px) {
+      .subscription { background-image: url('https://hex2026-mission2.pages.dev/img/common/desktop/subscription_bg.webp'); }
+    }
+    .sub-overlay { position: absolute; inset: 0; background: var(--dark-60a); }
+    .sub-inner { position: relative; z-index: 10; max-width: 1296px; margin: 0 auto; display: flex; flex-direction: column; }
+    @media (min-width: 768px) { .sub-inner { flex-direction: row; gap: 24px; } }
+    .sub-img { flex: 1; }
+    @media (min-width: 768px) { .sub-img { max-width: 526px; } }
+    .sub-img img { width: 100%; }
+    .sub-content { flex: 1; color: var(--neutral-0); padding: 40px 12px; display: flex; flex-direction: column; justify-content: center; }
+    @media (min-width: 1024px) { .sub-content { padding: 80px 40px; max-width: 746px; } }
+    .sub-eyebrow { font-size: 14px; font-weight: 700; line-height: 1.5; }
+    .sub-heading { font-size: 40px; font-weight: 700; line-height: 1.2; margin-bottom: 12px; word-break: break-all; }
+    @media (min-width: 1280px) { .sub-heading { font-size: 80px; } }
+    @media (min-width: 768px) { .sub-heading { margin-bottom: 24px; } }
+    .sub-desc { font-size: 14px; line-height: 1.5; margin-bottom: 24px; }
+    .sub-form { position: relative; }
+    .sub-form input { width: 100%; border-radius: 9999px; border: 1px solid var(--neutral-0); background: transparent; padding: 20px; color: var(--neutral-0); outline: none; font-size: 14px; }
+    .sub-form input::placeholder { color: var(--neutral-0); }
+    .sub-form .btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
+    /* FOOTER */
+    footer { background: var(--primary); color: var(--neutral-0); padding: 40px 12px; }
+    @media (min-width: 768px) { footer { padding: 80px 12px; } }
+    .footer-inner { max-width: 1296px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+    @media (min-width: 768px) { .footer-inner { flex-direction: row; justify-content: space-between; } }
+    .footer-left { flex: 1; }
+    @media (min-width: 768px) { .footer-left { max-width: 526px; } }
+    .footer-eyebrow { font-size: 14px; font-weight: 700; line-height: 1.5; }
+    .footer-heading { font-size: 40px; font-weight: 700; line-height: 1.2; margin-bottom: 12px; }
+    @media (min-width: 768px) { .footer-heading { font-size: 80px; margin-bottom: 24px; } }
+    .footer-desc { font-size: 14px; line-height: 1.5; }
+    .footer-social-desktop { margin-top: 92px; display: none; }
+    @media (min-width: 768px) { .footer-social-desktop { display: block; } }
+    .footer-social-mobile { display: block; }
+    @media (min-width: 768px) { .footer-social-mobile { display: none; } }
+    .social-list { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .social-mobile .social-list { margin-bottom: 12px; }
+    .social-btn { display: flex; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid var(--neutral-0); color: var(--neutral-0); width: 48px; height: 48px; transition: background .2s, color .2s; }
+    .social-mobile .social-btn { width: 44px; height: 44px; }
+    .social-btn:hover { background: var(--neutral-0); color: var(--primary); }
+    .social-btn svg { width: 16px; height: 16px; fill: currentColor; }
+    .footer-email { display: flex; align-items: center; gap: 8px; font-size: 16px; transition: color .2s; }
+    .footer-email-sm { font-size: 14px; }
+    .footer-email:hover { color: var(--primary-500); }
+    .footer-email svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .footer-email-sm svg { width: 16px; height: 16px; }
+    .contact-form { display: grid; gap: 12px; grid-template-columns: 1fr; flex: 1; max-width: 746px; font-size: 14px; }
+    @media (min-width: 640px) { .contact-form { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 768px) { .contact-form { gap: 24px; font-size: 16px; padding: 0 40px; } }
+    .contact-form input, .contact-form textarea { border-radius: 9999px; border: 1px solid var(--neutral-0); background: transparent; padding: 16px 20px; color: var(--neutral-0); outline: none; }
+    @media (min-width: 768px) { .contact-form input, .contact-form textarea { padding: 20px 32px; } }
+    .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--neutral-0); }
+    .contact-form textarea { border-radius: 32px; resize: none; grid-column: 1/-1; }
+    @media (min-width: 768px) { .contact-form textarea { border-radius: 40px; } }
+    .contact-form .span-full { grid-column: 1/-1; }
+    /* TASK BOARD IFRAME OVERLAY */
+    .taskboard-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 200;
+      flex-direction: column;
+      background: #fff;
+    }
+    .taskboard-overlay.open { display: flex; }
+    .taskboard-topbar {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 20px;
+      height: 52px; min-height: 52px;
+      background: var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+    .taskboard-back-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary-50); color: var(--primary);
+      border: none; border-radius: 9999px;
+      padding: 8px 20px; font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: background .2s;
+      font-family: inherit;
+    }
+    .taskboard-back-btn:hover { background: var(--primary-100); }
+    .taskboard-back-btn svg { flex-shrink: 0; }
+    .taskboard-label {
+      font-size: 15px; font-weight: 700; color: var(--primary-50); letter-spacing: 0.04em;
+    }
+    .taskboard-iframe {
+      flex: 1; border: none; width: 100%; height: 100%;
+    }
+    /* MODAL RICH CONTENT */
+    .modal-rich {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--neutral);
+      line-height: 1.75;
+      padding: 8px 0;
+    }
+    .modal-rich .rich-section { margin-bottom: 36px; }
+    .modal-rich .rich-title {
+      font-size: 28px; font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      border-left: 5px solid var(--primary-500);
+      padding-left: 14px;
+      line-height: 1.5;
+    }
+    .modal-rich .rich-body {
+      font-size: 26px; font-weight: 700;
+      padding-left: 20px;
+      line-height: 1.9;
+    }
+    .modal-rich .rich-body p { margin-bottom: 6px; }
+    .modal-rich .rich-body p::before { content: '▸ '; color: var(--primary-500); }
+    .modal-rich .rich-note {
+      font-size: 24px; font-weight: 700;
+      background: var(--primary-50);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 10px;
+      line-height: 1.8;
+    }
+    /* MODAL */
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 100; }
+    .modal-backdrop.open { display: block; }
+    .modal-overlay { position: absolute; inset: 0; background: var(--dark-60a); }
+    .modal-box { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); max-height: 85dvh; width: calc(100% - 24px); max-width: 1076px; overflow-y: auto; background: var(--neutral-0); }
+    @media (min-width: 768px) { .modal-box { max-height: 90vh; } }
+    .modal-box.modal-wide { max-width: calc(100% - 32px); width: calc(100% - 32px); }
+    @media (min-width: 768px) { .modal-box.modal-wide { max-width: calc(100% - 64px); width: calc(100% - 64px); } }
+    .modal-close-bar { position: sticky; top: 0; background: var(--neutral-0); padding: 8px 12px; display: flex; justify-content: flex-end; }
+    @media (min-width: 768px) { .modal-close-bar { padding: 12px 24px; } }
+    .modal-close { background: none; border: none; padding: 12px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+    .modal-img { height: 294px; background-size: cover; background-position: center; }
+    .modal-body { padding: 24px 12px; font-size: 14px; }
+    @media (min-width: 768px) { .modal-body { padding: 40px; font-size: 16px; } }
+    .modal-meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 20px; }
+    .modal-tags { display: flex; flex-wrap: wrap; }
+    .modal-tags li:not(:last-child)::after { content: '·'; margin: 0 2px; }
+    .modal-title { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    @media (min-width: 768px) { .modal-title { font-size: 28px; margin-bottom: 12px; } }
+    .modal-details { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; color: var(--neutral-500); margin-top: 20px; }
+    @media (min-width: 768px) { .modal-details { flex-direction: row; gap: 24px; align-items: center; margin-top: 24px; } }
+    .modal-divider-v { display: none; width: 1px; height: 48px; background: var(--neutral-500); flex-shrink: 0; }
+    @media (min-width: 768px) { .modal-divider-v { display: block; } }
+    .modal-divider-h { width: 100%; border: none; border-top: 1px solid var(--neutral-500); }
+    @media (min-width: 768px) { .modal-divider-h { display: none; } }
+    .modal-footer { background: var(--primary-50); padding: 40px 12px; text-align: center; }
+    @media (min-width: 768px) { .modal-footer { padding: 80px 12px; } }
+    .modal-footer img { margin: 0 auto; display: block; max-width: 100%; }
+    /* ── NAV: 感謝收看按鈕── */
+    .nav-thankyou {
+      padding: 6px 16px;
+      font-size: 15px; font-weight: 700; line-height: 1.5;
+      background: var(--neutral-900);
+      color: var(--neutral-0);
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .nav-thankyou:hover { background: var(--primary); transform: scale(1.04); }
+    /* ── ZOOM CONTROLS ── */
+    .zoom-controls {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(36,20,11,0.08);
+      border-radius: 9999px;
+      padding: 3px 6px;
+    }
+    @media (min-width: 768px) { .zoom-controls { display: flex; } }
+    .zoom-btn {
+      width: 28px; height: 28px;
+      border-radius: 9999px; border: none;
+      background: var(--neutral-0); color: var(--neutral);
+      font-size: 18px; font-weight: 700; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .15s, color .15s, transform .1s;
+      box-shadow: 0 1px 3px rgba(0,0,0,.12);
+      user-select: none; cursor: pointer;
+    }
+    .zoom-btn:hover { background: var(--primary-100); color: var(--primary); transform: scale(1.1); }
+    .zoom-btn:active { transform: scale(0.95); }
+    .zoom-btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+    .zoom-pct {
+      min-width: 46px; text-align: center;
+      font-size: 13px; font-weight: 700; color: var(--neutral);
+      letter-spacing: 0.02em; user-select: none;
+    }
+    .zoom-reset-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px;
+      border-radius: 9999px; border: none;
+      background: none; color: var(--neutral-500);
+      cursor: pointer; transition: color .15s, background .15s;
+    }
+    .zoom-reset-btn:hover { background: var(--primary-100); color: var(--primary); }
+    /* ── ZOOM WRAPPER ── */
+    #zoom-wrapper { transform-origin: top left; width: 100%; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <span style="font-weight:700;font-size:20px;">QA Portal</span>
+    </a>
+    <nav class="nav-desktop">
+      <a class="nav-link" href="#hero">Home</a>
+      <a class="nav-link" href="#presentation">Presentation</a>
+      <a class="nav-link" href="#agenda">Agenda</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <button class="nav-thankyou" onclick="scrollToThankyou()">感謝收看</button>
+      <div class="zoom-controls" role="group" aria-label="頁面縮放">
+        <button class="zoom-btn" id="zoomOut" aria-label="縮小" title="縮小">−</button>
+        <span class="zoom-pct" id="zoomPct" aria-live="polite">100%</span>
+        <button class="zoom-btn" id="zoomIn"  aria-label="放大" title="放大">+</button>
+        <button class="zoom-reset-btn" id="zoomReset" aria-label="重置縮放" title="重置"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+      </div>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="選單">
+      <div class="ham-icon"><span></span><span></span><span></span></div>
+    </button>
+  </div>
+</header>
+<div id="zoom-wrapper">
+<div id="mobile-menu" class="mobile-menu">
+  <ul>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#presentation">Presentation</a></li>
+    <li><a href="#agenda">Agenda</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#section-thankyou" onclick="if(typeof toggleMenu==='function')toggleMenu()">感謝收看</a></li>
+  </ul>
+</div>
+<div id="menu-overlay" class="menu-overlay"></div>
+<!-- HERO -->
+<section class="hero" id="hero" aria-label="Home">
+  <div class="home-video-layer">
+    <video class="home-video-bg" id="homeVideoB" muted loop playsinline preload="auto" poster="https://i.urusai.cc/3fLY7.png">
+    </video>
+    <div class="home-scan-beam" id="homeScanBeam"></div>
+    <div class="home-flash-burst" id="homeFlashBurst"></div>
+    <div class="home-video-grad"></div>
+  </div>
+  <div class="home-stage" id="homeStage">
+    <div class="home-glass-card" id="homeGlassCard">
+      <!-- border beam layers: trail → mid → core -->
+      <svg class="card-border-beam-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <rect class="cbr-trail" x="1" y="1"/>
+        <rect class="cbr-mid"   x="1" y="1"/>
+        <rect class="cbr-core"  x="1" y="1"/>
+      </svg>
+      <div class="home-glass-tag-row">
+        <p class="home-glass-tag" id="homeGlassTag">VISION 2026</p>
+        <img class="home-glass-logo" id="homeGlassLogo" src="https://i.urusai.cc/drukb.png" alt="Logo" />
+      </div>
+      <div class="home-glass-divider" id="homeGlassDivider"></div>
+      <h3 class="home-glass-heading" id="homeGlassHeading">&#31361;&#30772;&#37002;&#30028;<br>&#21109;&#36896;&#26410;&#20358;</h3>
+      <p class="home-glass-body" id="homeGlassBody">&#37325;&#26032;&#23450;&#32681;&#21487;&#33021;&#24615;&#30340;&#37002;&#30028;&#65292;<br>&#29992;&#31185;&#25216;&#33287;&#21109;&#24847;&#39493;&#21205;&#19979;&#19968;&#20491;&#26178;&#20195;&#12290;</p>
+    </div>
+    <div class="home-copy">
+      <p class="home-eyebrow" id="homeEyebrow">VISION 2026</p>
+      <h1 class="home-title" id="homeTitle">
+        <span class="ht-line">We</span>
+        <span class="ht-line">Create</span>
+        <span class="ht-line">The</span>
+        <span class="ht-line"><span class="accent">Future</span></span>
+      </h1>
+      <div class="home-actions" id="homeActions">
+        <button class="home-btn-primary" type="button"
+          onclick="document.getElementById('presentation').scrollIntoView({ behavior: 'smooth', block: 'start' });">
+          &#38283;&#22987;&#25506;&#32034; &#8594;
+        </button>
+      </div>
+    </div>
+    <button class="home-skip-btn" id="homeSkipBtn" type="button" onclick="homeSkipIntro()">SKIP</button>
+  </div>
+</section>
+<!-- PRESENTATION -->
+<section class="presentation-cover" id="presentation">
+  <div class="presentation-content">
+    <h2 class="tech-title-1">管理會議</h2>
+    <h2 class="tech-title-2">Management<br>Meeting</h2>
+    <div class="presentation-dept-date">
+      <p>品保部</p>
+      <p>22 Jun 2026</p>
+    </div>
+  </div>
+</section>
+<!-- AGENDA -->
+<main class="services-section" id="agenda">
+  <div class="container">
+    <p class="services-eyebrow">議程</p>
+    <h2 class="services-heading">AGENDA</h2>
+    <div class="services-scroll-mobile">
+      <a class="service-card" href="#section-kpi"><div class="service-card-top"><p class="service-card-eyebrow">01</p><h3 class="service-card-title">部門品質目標執行進度</h3></div><div class="service-card-bottom"><span class="service-card-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#ffffff" width="20" height="20"><path d="M247.54-268.46 220-296l403.23-404H251.54v-40h440v440h-40v-371.69z"/></svg></span></div></a>
+      <a class="service-card" href="#section-ncr"><div class="service-card-top"><p class="service-card-eyebrow">02</p><h3 class="service-card-title">不符合與矯正行動</h3></div><div class="service-card-bottom"><span class="service-card-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#ffffff" width="20" height="20"><path d="M247.54-268.46 220-296l403.23-404H251.54v-40h440v440h-40v-371.69z"/></svg></span></div></a>
+      <a class="service-card" href="#section-task"><div class="service-card-top"><p class="service-card-eyebrow">03</p><h3 class="service-card-title">任務看板</h3></div><div class="service-card-bottom"><span class="service-card-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#ffffff" width="20" height="20"><path d="M247.54-268.46 220-296l403.23-404H251.54v-40h440v440h-40v-371.69z"/></svg></span></div></a>
+      <a class="service-card" href="#section-risk"><div class="service-card-top"><p class="service-card-eyebrow">04</p><h3 class="service-card-title">風險控管措施</h3></div><div class="service-card-bottom"><span class="service-card-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#ffffff" width="20" height="20"><path d="M247.54-268.46 220-296l403.23-404H251.54v-40h440v440h-40v-371.69z"/></svg></span></div></a>
+      <a class="service-card" href="#section-motion"><div class="service-card-top"><p class="service-card-eyebrow">05</p><h3 class="service-card-title">臨時動議</h3></div><div class="service-card-bottom"><span class="service-card-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#ffffff" width="20" height="20"><path d="M247.54-268.46 220-296l403.23-404H251.54v-40h440v440h-40v-371.69z"/></svg></span></div></a>
+    </div>
+    <ol class="services-grid">
+      <li><a class="service-card" href="#section-kpi"><div class="service-card-top"><p class="service-card-eyebrow">01</p><h3 class="service-card-title">部門品質目標執行進度</h3></div><div class="service-card-bottom"><span class="service-card-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#ffffff" width="20" height="20"><path d="M247.54-268.46 220-296l403.23-404H251.54v-40h440v440h-40v-371.69z"/></svg></span></div></a></li>
+      <li><a class="service-card" href="#section-ncr"><div class="service-card-top"><p class="service-card-eyebrow">02</p><h3 class="service-card-title">不符合與矯正行動</h3></div><div class="service-card-bottom"><span class="service-card-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#ffffff" width="20" height="20"><path d="M247.54-268.46 220-296l403.23-404H251.54v-40h440v440h-40v-371.69z"/></svg></span></div></a></li>
+      <li><a class="service-card" href="#section-task"><div class="service-card-top"><p class="service-card-eyebrow">03</p><h3 class="service-card-title">任務看板</h3></div><div class="service-card-bottom"><span class="service-card-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#ffffff" width="20" height="20"><path d="M247.54-268.46 220-296l403.23-404H251.54v-40h440v440h-40v-371.69z"/></svg></span></div></a></li>
+      <li><a class="service-card" href="#section-risk"><div class="service-card-top"><p class="service-card-eyebrow">04</p><h3 class="service-card-title">風險控管措施</h3></div><div class="service-card-bottom"><span class="service-card-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#ffffff" width="20" height="20"><path d="M247.54-268.46 220-296l403.23-404H251.54v-40h440v440h-40v-371.69z"/></svg></span></div></a></li>
+      <li><a class="service-card" href="#section-motion"><div class="service-card-top"><p class="service-card-eyebrow">05</p><h3 class="service-card-title">臨時動議</h3></div><div class="service-card-bottom"><span class="service-card-arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#ffffff" width="20" height="20"><path d="M247.54-268.46 220-296l403.23-404H251.54v-40h440v440h-40v-371.69z"/></svg></span></div></a></li>
+    </ol>
+    <div class="agenda-train-stage" aria-hidden="true">
+      <div class="agenda-track"></div>
+      <img class="agenda-train" src="https://i.urusai.cc/Lozkl.png" alt="" />
+    </div>
+  </div>
+</main>
+<!-- PROJECTS -->
+<section class="projects-section" id="projects">
+  <div class="container">
+    <div class="section-title-center">
+      <p class="section-eyebrow" style="font-size:42px;line-height:1.4;">品保部</p>
+      <h2 class="section-heading">Quality Assurance Department</h2>
+    </div>
+  </div>
+</section>
+<!-- ──一頁式內容區域── -->
+<div class="inline-content-wrap">
+  <div class="section-divider">▶部門品質目標執行進度</div>
+  <div id="section-kpi" class="inline-section-frame"></div>
+  <div class="section-divider">▶不符合與矯正行動</div>
+  <div id="section-ncr" class="inline-section-frame"></div>
+  <div class="section-divider">▶任務看板</div>
+  <div id="section-task" class="inline-section-frame"></div>
+  <div class="section-divider">▶風險控管措施</div>
+  <div id="section-risk" class="inline-section-frame"></div>
+  <div class="section-divider">▶臨時動議</div>
+  <div id="section-motion" class="inline-section-frame"></div>
+  <div id="section-thankyou" class="inline-section-frame"></div>
+</div>
+<!-- TASK BOARD IFRAME OVERLAY -->
+</div><!-- /zoom-wrapper -->
+<div class="taskboard-overlay" id="taskboardOverlay">
+  <div class="taskboard-topbar">
+    <button class="taskboard-back-btn" onclick="closeTaskBoard()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 -960 960 960" fill="currentColor"><path d="M400-240 160-480l240-240 56 58-142 142h486v80H314l142 142-56 58Z"/></svg>
+返回
+    </button>
+    <span class="taskboard-label" id="taskboardLabel">任務看板</span>
+  </div>
+  <iframe class="taskboard-iframe" id="taskboardFrame" src="" title="任務看板" allowfullscreen></iframe>
+</div>
+<!-- MODAL -->
+<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
+  <div class="modal-overlay" onclick="closeModal()"></div>
+  <div class="modal-box">
+    <div class="modal-close-bar">
+      <button class="modal-close" aria-label="關閉" onclick="closeModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#404040" width="20" height="20"><path d="M256-227.69 227.69-256l224-224-224-224L256-732.31l224 224 224-224L732.31-704l-224 224 224 224L704-227.69l-224-224-224 224Z"/></svg>
+      </button>
+    </div>
+    <div class="modal-img" id="modalImg"></div>
+    <main class="modal-body">
+      <div class="modal-meta">
+        <ul class="modal-tags" id="modalTags"></ul>
+        <time id="modalDate"></time>
+      </div>
+      <div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+      </div>
+      <div class="modal-details">
+        <p style="max-width:638px">我們將大自然的平靜感轉化為數位語彙，透過揉合大地色系與極簡排版，為「PLANTIQUE LIFE」建構出專屬的視覺靈魂。</p>
+        <div class="modal-divider-v"></div>
+        <hr class="modal-divider-h" />
+        <ul style="line-height:1.8"><li>設計原則：植栽藝術、日系風格、暖陽視覺</li><li>開發方式：Bootstrap、Javascript</li></ul>
+      </div>
+    </main>
+    <section class="modal-footer">
+      <img src="https://hex2026-mission2.pages.dev/img/project/project_modal_pic.webp" alt="專案完整截圖" />
+    </section>
+  </div>
+</div>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuOverlay = document.getElementById('menu-overlay');
+  function toggleMenu() {
+    const open = mobileMenu.classList.toggle('open');
+    menuOverlay.classList.toggle('open', open);
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  hamburger.addEventListener('click', toggleMenu);
+  menuOverlay.addEventListener('click', toggleMenu);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobileMenu.classList.contains('open')) toggleMenu(); });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (mobileMenu.classList.contains('open')) toggleMenu(); }));
+  function updateProjectBgs() {
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    document.querySelectorAll('.project-card[data-desktop-img]').forEach(card => {
+      card.style.backgroundImage = `url('${isDesktop ? card.dataset.desktopImg : card.dataset.mobileImg}')`;
+    });
+  }
+  updateProjectBgs();
+  window.addEventListener('resize', updateProjectBgs);
+  const projectData = [
+    { id:1, mobileImg:'https://ampere1069.github.io/images/11E082BF-AE2D-4A5B-BCCA-73EBB40B9772.jpg', desktopImg:'https://ampere1069.github.io/images/11E082BF-AE2D-4A5B-BCCA-73EBB40B9772.jpg', date:'Oct 16, 2025', datetime:'2025-10-16', tags:['平面設計','網頁設計'], title:'部門品質目標執行進度', desc:'從品牌識別設計到 RWD 網站開發，打造療癒系植栽購物體驗' },
+    { id:3, mobileImg:'https://ampere1069.github.io/images/D26FABC4-1B2E-4BF5-BCF6-6F67E5B17E96.jpg', desktopImg:'https://ampere1069.github.io/images/D26FABC4-1B2E-4BF5-BCF6-6F67E5B17E96.jpg', date:'Oct 16, 2025', datetime:'2025-10-16', tags:['前端切版','後端開發'], title:'不符合與矯正行動', desc:'以溫暖、輕盈的視覺語言，精準定位高質感甜點市場的品牌形象' },
+    { id:4, mobileImg:'https://i.urusai.cc/HnVVb.jpg', desktopImg:'https://i.urusai.cc/HnVVb.jpg', date:'Oct 16, 2025', datetime:'2025-10-16', tags:['前端開發','看板系統'], title:'任務看板', desc:'任務管理系統與狀態追蹤' },
+    { id:5, mobileImg:'https://i.urusai.cc/5RbZ9.png', desktopImg:'https://i.urusai.cc/5RbZ9.png', date:'Oct 16, 2025', datetime:'2025-10-16', tags:['品管分析','風險評估'], title:'風險控管措施', desc:'分析潛在風險並擬定應對策略' },
+    { id:6, mobileImg:'https://ampere1069.github.io/images/S__17350692.jpg', desktopImg:'https://ampere1069.github.io/images/S__17350692.jpg', date:'Oct 16, 2025', datetime:'2025-10-16', tags:['會議紀錄','機動項目'], title:'臨時動議', desc:'會議現場新增之討論事項與決議',
+      noImg: true,
+      richHTML: `<div style="display:flex;align-items:center;justify-content:center;padding:64px 24px;">
+        <p style="font-family:'Noto Sans TC',sans-serif;font-size:60px;font-weight:900;color:#1a1a1a;letter-spacing:0.1em;">本月無臨時動議</p>
+      </div>`
+    }
+  ];
+  function openModal(el) {
+    const id = parseInt(el.dataset.projectId);
+    const p = projectData.find(x => x.id === id);
+    if (!p) return;
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    const imgEl = document.getElementById('modalImg');
+    if (p.noImg) {
+      imgEl.style.display = 'none';
+    } else {
+      imgEl.style.display = '';
+      imgEl.style.backgroundImage = `url('${isDesktop ? p.desktopImg : p.mobileImg}')`;
+    }
+    document.getElementById('modalTitle').textContent = p.title;
+    const descEl = document.getElementById('modalDesc');
+    if (p.richHTML) {
+      descEl.innerHTML = p.richHTML;
+    } else {
+      descEl.textContent = p.desc;
+    }
+    const dateEl = document.getElementById('modalDate');
+    if (p.richHTML) {
+      dateEl.textContent = ''; dateEl.removeAttribute('datetime');
+    } else {
+      dateEl.textContent = p.date; dateEl.setAttribute('datetime', p.datetime);
+    }
+    document.getElementById('modalTags').innerHTML = p.tags.map(t => `<li>${t}</li>`).join('');
+    // 有 richHTML 時隱藏 modal-meta、modal-details、modal-footer，並拉寬 modal-box
+    const metaEl    = document.querySelector('.modal-meta');
+    const detailsEl = document.querySelector('.modal-details');
+    const footerEl  = document.querySelector('.modal-footer');
+    const boxEl     = document.querySelector('.modal-box');
+    if (metaEl)    metaEl.style.display    = p.richHTML ? 'none' : '';
+    if (detailsEl) detailsEl.style.display = p.richHTML ? 'none' : '';
+    if (footerEl)  footerEl.style.display  = p.richHTML ? 'none' : '';
+    if (boxEl)     boxEl.classList.toggle('modal-wide', !!p.richHTML);
+    document.getElementById('projectModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('projectModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  // ──簡報 iframe overlay（共用，傳入 url 與 title）──
+  let _blobUrl = null;
+  function openTaskBoard(url, title) {
+    const overlay = document.getElementById('taskboardOverlay');
+    const frame   = document.getElementById('taskboardFrame');
+    const label   = document.getElementById('taskboardLabel');
+    frame.src  = url;
+    label.textContent = title || '簡報';
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeTaskBoard() {
+    const overlay = document.getElementById('taskboardOverlay');
+    const frame   = document.getElementById('taskboardFrame');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    frame.src = '';
+    if (_blobUrl) { URL.revokeObjectURL(_blobUrl); _blobUrl = null; }
+    document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTaskBoard(); });
+  // ──感謝收看：Blob URL 載入 iframe ──
+  function openThankYouPage() {
+    const html = `<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>感謝收看</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+.thankyou-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+}
+.thankyou-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.thankyou-title {
+  position: absolute;
+  left: 64px;
+  bottom: 48px;
+  margin: 0;
+  z-index: 2;
+  color: #fff;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  font-size: 200px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<main class="thankyou-stage" aria-label="感謝收看">
+  <img class="thankyou-image" src="https://i.urusai.cc/I6rJy.png" alt="">
+  <h1 class="thankyou-title">謝謝收看</h1>
+</main>
+</body>
+</html>`;
+    const blob = new Blob([html], { type: 'text/html' });
+    _blobUrl = URL.createObjectURL(blob);
+    openTaskBoard(_blobUrl, '感謝收看');
+  }
+  function openNCRPage() {
+    const html = `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理會議各專案追蹤事項發文紀錄</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, '微軟正黑體', 'Microsoft JhengHei', sans-serif;
+            background-color: #f8fafc;
+        }
+        td, th { text-align: center; vertical-align: middle; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .tab-btn { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    <\/style>
+</head>
+<body class="p-4 md:p-8 flex flex-col items-center">
+    <header class="relative w-full max-w-7xl rounded-[2rem] overflow-hidden shadow-2xl mb-8 bg-slate-900 flex flex-col min-h-[450px] md:min-h-[550px] group">
+        <div class="absolute inset-0 bg-[url('https://i.urusai.cc/ryL1Q.jpg')] bg-cover bg-center opacity-50 blur-xl"></div>
+        <img src="https://i.urusai.cc/ryL1Q.jpg" alt="主標題底圖" class="absolute inset-0 w-full h-full object-contain object-center z-0">
+        <div class="relative z-10 w-full h-full flex flex-col justify-between flex-1 pointer-events-none">
+            <div class="w-full pt-10 pb-16 px-4 bg-gradient-to-b from-black/80 via-black/40 to-transparent">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-white text-center tracking-wider drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] pointer-events-auto">
+管理會議各專案追蹤事項發文紀錄
+                </h1>
+            </div>
+            <div class="flex-grow"></div>
+            <div class="w-full pb-10 pt-16 px-4 flex flex-row justify-center gap-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-auto">
+                <button id="btn-north" onclick="switchTab('north')" class="tab-btn flex-1 max-w-xs py-4 px-8 text-3xl md:text-4xl font-extrabold rounded-2xl bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.6)] transform hover:scale-105 border-2 border-blue-400">
+北部專案
+                </button>
+                <button id="btn-south" onclick="switchTab('south')" class="tab-btn flex-1 max-w-xs py-4 px-8 text-3xl md:text-4xl font-extrabold rounded-2xl bg-white/80 text-slate-700 hover:bg-white hover:text-slate-900 shadow-lg transform hover:scale-105 backdrop-blur-md border-2 border-white/50">
+南部專案
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="w-full max-w-7xl bg-white rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-slate-100 overflow-hidden flex flex-col">
+        <div class="overflow-x-auto no-scrollbar w-full p-2 md:p-6">
+            <table class="w-full min-w-[1000px] border-collapse">
+                <thead>
+                    <tr class="border-b-4 border-slate-300 bg-slate-100">
+                        <th class="py-6 px-4 text-3xl font-black text-slate-800 w-[15%]">專案</th>
+                        <th class="py-6 px-2 text-2xl font-bold text-slate-600">JAN</th>
+                        <th class="py-6 px-2 text-2xl font-bold text-slate-600">FEB</th>
+                        <th class="py-6 px-2 text-2xl font-bold text-slate-600">MAR</th>
+                        <th class="py-6 px-2 text-2xl font-bold text-slate-600">APR</th>
+                        <th class="py-6 px-2 text-2xl font-bold text-slate-600">MAY</th>
+                        <th class="py-6 px-2 text-2xl font-bold text-slate-600">JUN</th>
+                        <th class="py-6 px-2 text-2xl font-bold text-slate-600">JUL</th>
+                        <th class="py-6 px-2 text-2xl font-bold text-slate-600">AUG</th>
+                        <th class="py-6 px-2 text-2xl font-bold text-slate-600">SEP</th>
+                        <th class="py-6 px-2 text-2xl font-bold text-slate-600">OCT</th>
+                        <th class="py-6 px-2 text-2xl font-bold text-slate-600">NOV</th>
+                        <th class="py-6 px-2 text-2xl font-bold text-slate-600">DEC</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+            </table>
+        </div>
+        <div id="north-notes" class="p-6 md:p-12 bg-slate-50 border-t border-slate-200 text-left">
+            <h3 class="text-4xl md:text-5xl font-black text-slate-800 mb-8 flex items-center gap-4">
+                <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+說明
+            </h3>
+            <div class="space-y-8">
+                <div>
+                    <h4 class="text-3xl md:text-4xl font-black text-blue-700 mb-5 flex items-center gap-3">
+                        <svg class="w-8 h-8 text-orange-500" fill="currentColor" viewBox="0 0 20 20"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z"></path></svg>
+                        北部專案
+                    </h4>
+                    <ul class="list-none space-y-4 text-2xl md:text-3xl font-extrabold text-slate-800 ml-2 md:ml-10 leading-normal tracking-wide">
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 mt-1.5 md:mt-2.5 flex-shrink-0">•</span>
+                            <span>依最新版 <span class="font-black">[QAD] 台灣新鈳電子6月管理會議-使用-(發文)</span> 內容更新北部專案發文紀錄表。</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 mt-1.5 md:mt-2.5 flex-shrink-0">•</span>
+                            <span>PPT 未列新增北部專案文字補充說明；本頁保留表格追蹤狀態作為最新版本依據。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div id="south-notes" class="hidden p-6 md:p-12 bg-slate-50 border-t border-slate-200 text-left">
+            <h3 class="text-4xl md:text-5xl font-black text-slate-800 mb-8 flex items-center gap-4">
+                <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+說明
+            </h3>
+            <div class="space-y-12">
+                <div>
+                    <h4 class="text-3xl md:text-4xl font-black text-blue-700 mb-5 flex items-center gap-3">
+                        <svg class="w-8 h-8 text-orange-500" fill="currentColor" viewBox="0 0 20 20"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z"></path></svg>
+                        RK 專案
+                    </h4>
+                    <ul class="list-none space-y-4 text-2xl md:text-3xl font-extrabold text-slate-800 ml-2 md:ml-10 leading-normal tracking-wide">
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 mt-1.5 md:mt-2.5 flex-shrink-0">•</span>
+                            <span><span class="font-black">PSY</span>：於 BSS7 之安裝進度持續落後，OPM 已於 <span class="font-black">2026 年 6 月 11 日</span>發函要求 PSY 提出趲趕計畫，並請總公司高層來台專案說明。</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-3xl md:text-4xl font-black text-blue-700 mb-5 flex items-center gap-3">
+                        <svg class="w-8 h-8 text-orange-500" fill="currentColor" viewBox="0 0 20 20"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z"></path></svg>
+                        YM01 專案
+                    </h4>
+                    <ul class="list-none space-y-4 text-2xl md:text-3xl font-extrabold text-slate-800 ml-2 md:ml-10 leading-normal tracking-wide">
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 mt-1.5 md:mt-2.5 flex-shrink-0">•</span>
+                            <span><span class="font-black">PSY</span>：差異進度 <span class="text-red-600 font-black">-2.067%</span>，<span class="font-black">6/16</span> 已發函樂星，提醒 FDR 已逾最晚完成日 <span class="font-black">(2026/6/2)</span>，截至 6/16 為止已落後 <span class="font-black">14 天</span>。</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 mt-1.5 md:mt-2.5 flex-shrink-0">•</span>
+                            <span><span class="font-black">SIG</span>：因土建及軌道相關界面資料提供延宕而受到影響，仍未收到各區段軌道定線核定資料；前次管理會議已認定屬不可歸責於機電廠商狀況，達成暫免對其發文追究之共識。</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-red-600">
+                            <span class="text-red-600 mt-1.5 md:mt-2.5 flex-shrink-0">•</span>
+                            <span><span class="font-black">RST</span>：差異進度 <span class="font-black">-3.301%</span>，尚未看見發文紀錄或與 PCM 會議結論。</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-3xl md:text-4xl font-black text-blue-700 mb-5 flex items-center gap-3">
+                        <svg class="w-8 h-8 text-orange-500" fill="currentColor" viewBox="0 0 20 20"><path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z"></path></svg>
+                        RLM 專案
+                    </h4>
+                    <ul class="list-none space-y-4 text-2xl md:text-3xl font-extrabold text-slate-800 ml-2 md:ml-10 leading-normal tracking-wide">
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 mt-1.5 md:mt-2.5 flex-shrink-0">•</span>
+                            <span><span class="font-black">PSY</span>：<span class="font-black">6/11</span> 已發函加速完成 FDR 文件送審核定作業。期末設計已逾最晚完成日 <span class="font-black">(2026/5/22)</span>，截至 2026/6/10 為止，累積遲延天數已達 <span class="font-black">19 天</span>。</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 mt-1.5 md:mt-2.5 flex-shrink-0">•</span>
+                            <span><span class="font-black">DEQ</span>：<span class="font-black">6/11</span> 已發函加速完成 FDR 文件送審核定作業。期末設計已逾最晚完成日 <span class="font-black">(2026/4/23)</span>，截至 2026/6/10 為止，累積遲延天數已達 <span class="font-black">48 天</span>。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        const icons = {
+            'cross': '<svg class="w-16 h-16 text-red-600 mx-auto drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
+            'check-blue': '<svg class="w-16 h-16 text-blue-600 mx-auto drop-shadow-md" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 11.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" /></svg>',
+            'check-orange': '<svg class="w-16 h-16 text-orange-500 mx-auto drop-shadow-md" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 11.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" /></svg>',
+            'sad': '<svg class="w-16 h-16 mx-auto drop-shadow-md transform hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#475569"/><circle cx="12" cy="12" r="8" stroke="white" stroke-width="1.5"/><circle cx="8.5" cy="9.5" r="1.5" fill="white"/><circle cx="15.5" cy="9.5" r="1.5" fill="white"/><path d="M8 15.5C9.5 13.5 14.5 13.5 16 15.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>',
+            'neutral-dashed': '<svg class="w-16 h-16 mx-auto drop-shadow-md transform hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#475569"/><circle cx="8.5" cy="9.5" r="1.6" fill="white"/><circle cx="15.5" cy="9.5" r="1.6" fill="white"/><line x1="8" y1="15" x2="16" y2="15" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>'
+        };
+        const projectData = {
+            north: [
+                ['SYL-<br>PSD', 'cross', '--', '--', '--', '--', '--', '--', '', '', '', '', ''],
+                ['CR385A', 'check-blue', '預計<br>三月', 'check-orange', 'check-orange', 'check-orange', '--', '--', '', '', '', '', ''],
+                ['TYGL', 'check-orange', '--', '--', '--', 'check-orange', 'check-orange', 'check-orange', '', '', '', '', ''],
+                ['ME06A', '', 'check-orange', '--', '--', '--', '--', '--', '', '', '', '', '']
+            ],
+            south: [
+                ['RKM01', '--', 'cross', 'sad', 'sad', 'check-orange', 'check-orange', 'check-orange', '', '', '', '', ''],
+                ['YM01', '--', 'cross', 'sad', 'check-orange', 'sad', 'sad', 'check-orange', '', '', '', '', ''],
+                ['RLM01', '--', 'cross', 'check-orange', 'check-orange', 'check-orange', 'check-orange', 'check-orange', '', '', '', '', '']
+            ]
+        };
+        function renderTable(region) {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = '';
+            const data = projectData[region];
+            data.forEach(function(row, index) {
+                const tr = document.createElement('tr');
+                tr.className = 'border-b border-slate-200 hover:bg-blue-50 transition-colors duration-200 ' + (index % 2 === 0 ? 'bg-white' : 'bg-slate-50');
+                row.forEach(function(cellData, cellIndex) {
+                    const td = document.createElement('td');
+                    td.className = 'py-6 px-2';
+                    if (cellIndex === 0) {
+                        td.className += ' text-3xl font-black text-slate-800';
+                        td.innerHTML = cellData;
+                    } else {
+                        if (icons[cellData]) {
+                            td.innerHTML = icons[cellData];
+                        } else if (cellData) {
+                            td.innerHTML = '<span class="text-2xl font-bold text-slate-700 leading-tight block">' + cellData + '</span>';
+                        } else {
+                            td.innerHTML = '';
+                        }
+                    }
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+        }
+        const activeBtnClass = 'tab-btn flex-1 max-w-xs py-4 px-8 text-3xl md:text-4xl font-extrabold rounded-2xl bg-blue-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.6)] transform hover:scale-105 border-2 border-blue-400 pointer-events-auto';
+        const inactiveBtnClass = 'tab-btn flex-1 max-w-xs py-4 px-8 text-3xl md:text-4xl font-extrabold rounded-2xl bg-white/80 text-slate-700 hover:bg-white hover:text-slate-900 shadow-lg transform hover:scale-105 backdrop-blur-md border-2 border-white/50 pointer-events-auto';
+        function switchTab(region) {
+            const btnNorth = document.getElementById('btn-north');
+            const btnSouth = document.getElementById('btn-south');
+            const southNotes = document.getElementById('south-notes');
+            const northNotes = document.getElementById('north-notes');
+            if (region === 'north') {
+                btnNorth.className = activeBtnClass;
+                btnSouth.className = inactiveBtnClass;
+                if (southNotes) southNotes.classList.add('hidden');
+                if (northNotes) northNotes.classList.remove('hidden');
+            } else {
+                btnSouth.className = activeBtnClass;
+                btnNorth.className = inactiveBtnClass;
+                if (southNotes) southNotes.classList.remove('hidden');
+                if (northNotes) northNotes.classList.add('hidden');
+            }
+            renderTable(region);
+            // 切換分頁後回報新高度給父頁面
+            setTimeout(_rH, 200);
+            setTimeout(_rH, 600);
+        }
+        window.onload = function() { renderTable('north'); };
+        function _rH(){var h=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);if(window.parent!==window)window.parent.postMessage({type:'iframeH',h:h},'*');}
+        window.addEventListener('load',function(){_rH();setTimeout(_rH,600);setTimeout(_rH,1800);setTimeout(_rH,4000);});
+    <\/script>
+</body>
+</html>`;
+    const blob = new Blob([html], { type: 'text/html' });
+    _blobUrl = URL.createObjectURL(blob);
+    openTaskBoard(_blobUrl, '不符合與矯正行動');
+  }
+  // ──風險控管措施：Blob URL 載入 iframe ──
+  function openRiskPage() {
+    const html = `<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>風險控管措施</title>
+   <!-- Lenis removed: iframe auto-height, parent page handles scroll -->
+   <!-- GSAP -->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"><\/script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"><\/script>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Sora:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+   <style>
+/* ── Old risk header (Tailwind-free) ── */
+.risk-header-wrap {
+  padding: 2rem 2.5rem 3rem;
+}
+.risk-header {
+  margin-bottom: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 1rem;
+  max-width: 96%;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+.risk-header-card {
+  width: 100%;
+  background: white;
+  border-radius: 1.5rem;
+  padding: 0.75rem;
+  box-shadow: 0 20px 50px -10px rgba(0,0,0,0.15);
+  border: 2px solid #e5e7eb;
+  margin-bottom: 2rem;
+  position: relative;
+}
+.risk-header-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+@media (min-width: 768px) { .risk-header-img-wrap { height: 500px; } }
+.risk-header-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+}
+.risk-header-title-wrap {
+  position: absolute;
+  top: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+}
+@media (min-width: 768px) { .risk-header-title-wrap { top: 3.5rem; } }
+.risk-header-title {
+  font-size: clamp(1.4rem, 4vw, 3.5rem);
+  font-weight: 900;
+  color: white;
+  letter-spacing: 0.15em;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0px 4px 8px rgba(0,0,0,0.9), 0px 8px 16px rgba(0,0,0,0.7),
+    -2px -2px 0px rgba(0,0,0,0.8), 2px -2px 0px rgba(0,0,0,0.8),
+    -2px 2px 0px rgba(0,0,0,0.8), 2px 2px 0px rgba(0,0,0,0.8);
+}
+.risk-status-badge {
+  display: inline-flex;
+  align-items: center;
+  background: white;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  border: 2px solid #e5e7eb;
+}
+.risk-status-dot {
+  width: 1.25rem; height: 1.25rem;
+  background: #ef4444;
+  border-radius: 50%;
+  margin-right: 1rem;
+  animation: pulse-dot 2s cubic-bezier(0.4,0,0.6,1) infinite;
+}
+@keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.risk-status-text {
+  color: #1f2937;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+    /* ╔══════════════════════════════════════════════════════════════╗
+       ║  Design DNA — White Command Center                           ║
+       ║  Concept  : Premium White Technology × Executive Dashboard   ║
+       ║  Style    : Precision Grid × Bold Type × Blue Data Layer     ║
+       ║  Audience : Senior executives — large, bold, high-contrast   ║
+       ╚══════════════════════════════════════════════════════════════╝ */
+    :root {
+      --bg:         #ffffff;
+      --surface:    #f8fafc;
+      --surface-b:  #f1f5f9;
+      --navy:       #0f172a;
+      --blue:       #2563eb;
+      --blue-lt:    #60a5fa;
+      --blue-pale:  #eff6ff;
+      --blue-ring:  rgba(37,99,235,0.18);
+      --red:        #dc2626;
+      --red-pale:   #fef2f2;
+      --amber:      #d97706;
+      --amber-pale: #fffbeb;
+      --green:      #16a34a;
+      --green-pale: #f0fdf4;
+      --ink:        #0f172a;
+      --ink-2:      #334155;
+      --ink-3:      #64748b;
+      --ghost:      #94a3b8;
+      --hairline:   #e2e8f0;
+      --hairline-b: #cbd5e1;
+      --r-sm:       0.75rem;
+      --r-md:       1rem;
+      --r-lg:       1.5rem;
+      --r-pill:     99rem;
+      --shadow-card: 0 2px 12px rgba(15,23,42,0.06), 0 1px 3px rgba(15,23,42,0.04);
+      --shadow-lift: 0 8px 32px rgba(15,23,42,0.1), 0 2px 8px rgba(15,23,42,0.06);
+      --glow-blue:  0 0 24px rgba(37,99,235,0.35);
+    }
+    /* rem base: fixed 16px for blob iframe stability */
+html { font-size: 16px; }
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'Noto Sans TC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button, a { cursor: pointer; font-family: inherit; border: none; text-decoration: none; }
+    /* ══ LOADER ══ */
+    #loader {
+      position: fixed; inset: 0; z-index: 999;
+      background: var(--bg);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2rem;
+    }
+    #loader::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+      background-size: 3rem 3rem;
+    }
+    .ld-wrap { position: relative; z-index: 1; display: flex; align-items: center; gap: 1rem; }
+    .ld-icon {
+      width: 3.25rem; height: 3.25rem;
+      background: var(--blue);
+      border-radius: 0.6rem;
+      display: grid; place-items: center;
+      box-shadow: var(--glow-blue);
+      flex-shrink: 0;
+    }
+    .ld-text-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.82rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      color: var(--ink);
+    }
+    .ld-text-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem; font-weight: 400;
+      color: var(--ink-3); margin-top: 0.2rem;
+      letter-spacing: 0.08em;
+    }
+    .ld-bar-outer {
+      position: relative; z-index: 1;
+      width: 11rem; height: 2px;
+      background: var(--hairline); border-radius: 99px; overflow: hidden;
+    }
+    .ld-bar-inner {
+      height: 100%; background: var(--blue); border-radius: 99px;
+      transform: scaleX(0); transform-origin: left center;
+      box-shadow: 0 0 8px rgba(37,99,235,0.7);
+    }
+    /* ══ PAGE SHELL ══ */
+    #page { opacity: 0; }
+    main {
+      width: 100%; padding: 0.65rem;
+      display: flex; flex-direction: column; gap: 0.65rem;
+    }
+    section {
+      border-radius: var(--r-lg); overflow: hidden;
+      border: 1px solid var(--hairline);
+    }
+    /* ══ GRID TEXTURE MIXIN (applied via classes) ══ */
+    .grid-tex {
+      background-image:
+        linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+      background-size: 3rem 3rem;
+    }
+    .grid-tex-dark {
+      background-image:
+        linear-gradient(rgba(96,165,250,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96,165,250,0.06) 1px, transparent 1px);
+      background-size: 3rem 3rem;
+    }
+    /* ══ HERO ══ */
+    #hero {
+      background: var(--bg);
+      min-height: 0; padding-bottom: 4rem;
+      position: relative;
+      display: flex; flex-direction: column;
+      padding: 2.5rem 3rem 3rem;
+    }
+    /* blueprint grid on hero */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+      background-size: 3rem 3rem;
+    }
+    /* top accent line */
+    #hero::after {
+      content: '';
+      position: absolute; top: 0; left: 3rem; right: 3rem;
+      height: 3px; background: var(--blue);
+      box-shadow: 0 0 18px rgba(37,99,235,0.55);
+    }
+    /* tech corner marks */
+    .tc-tl, .tc-br {
+      position: absolute; pointer-events: none;
+    }
+    .tc-tl {
+      top: 1.2rem; left: 1.2rem;
+      width: 1.2rem; height: 1.2rem;
+      border-top: 2px solid var(--blue);
+      border-left: 2px solid var(--blue);
+      opacity: 0.45;
+    }
+    .tc-br {
+      bottom: 1.2rem; right: 1.2rem;
+      width: 1.2rem; height: 1.2rem;
+      border-bottom: 2px solid var(--blue);
+      border-right: 2px solid var(--blue);
+      opacity: 0.45;
+    }
+    .hero-topbar {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.75rem;
+    }
+    .status-pill {
+      display: flex; align-items: center; gap: 0.65rem;
+      background: var(--blue-pale); border: 1px solid rgba(37,99,235,0.2);
+      border-radius: var(--r-pill); padding: 0.5rem 1.2rem;
+    }
+    .sp-dot {
+      width: 0.45rem; height: 0.45rem; border-radius: 99px; background: var(--blue);
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.35} }
+    .sp-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem; font-weight: 400;
+      text-transform: uppercase; letter-spacing: 0.18em; color: var(--blue);
+    }
+    .hero-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem; font-weight: 400;
+      text-transform: uppercase; letter-spacing: 0.18em; color: var(--ghost);
+    }
+    /* Giant title */
+    .hero-display {
+      position: relative; z-index: 1;
+      margin-top: auto; padding-top: 2rem;
+    }
+    .hero-huge {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: clamp(5rem, 16vw, 14rem);
+      font-weight: 900;
+      line-height: 0.88; letter-spacing: -0.025em;
+      user-select: none;
+    }
+    .hero-row { overflow: hidden; padding-bottom: 0.07em; display: block; }
+    .hero-row-inner { display: block; transform: translateY(115%); opacity: 0; }
+    .hero-row-inner.accent { color: var(--blue); }
+    .hero-en {
+      margin-top: 1.25rem; overflow: hidden;
+    }
+    .hero-en-inner {
+      display: block; transform: translateY(115%); opacity: 0;
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(0.85rem, 1.3vw, 1.25rem);
+      font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink-3);
+    }
+    .hero-bottom {
+      position: relative; z-index: 1;
+      margin-top: 2.75rem;
+      display: flex; align-items: flex-end;
+      justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .hero-desc {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+      font-weight: 400; line-height: 1.85; color: var(--ink-3);
+      max-width: 100%; opacity: 0;
+    }
+    .hero-chips { display: flex; flex-direction: column; gap: 0.6rem; opacity: 0; }
+    .h-chip {
+      display: flex; align-items: center; gap: 0.7rem;
+      background: var(--bg); border: 1px solid var(--hairline);
+      border-radius: var(--r-sm); padding: 0.8rem 1.3rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .h-chip:hover { border-color: var(--blue-lt); box-shadow: 0 2px 12px rgba(37,99,235,0.12); }
+    .h-chip-dot { width: 0.45rem; height: 0.45rem; border-radius: 99px; flex-shrink: 0; }
+    /* ══ SECTION SHARED ══ */
+    .sec-badge {
+      display: inline-flex; align-items: center;
+      background: var(--blue); color: #fff;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.56rem; font-weight: 700;
+      padding: 0.6rem 1.4rem; border-radius: 0.4rem;
+      letter-spacing: 0.1em; box-shadow: var(--glow-blue);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.4rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.22em; color: var(--blue);
+      margin-top: 0.6rem;
+    }
+    .eyebrow-dot { width: 0.38rem; height: 0.38rem; border-radius: 99px; background: var(--blue); }
+    .sec-title {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+      font-weight: 900; line-height: 1.05; letter-spacing: -0.02em;
+    }
+    .stk-wrap { overflow: hidden; padding-bottom: 0.1em; display: block; }
+    .stk-inner { display: block; transform: translateY(115%); opacity: 0; }
+    .sec-desc {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.3rem);
+      font-weight: 400; line-height: 1.95; color: var(--ink-3);
+      margin-top: 0.9rem; max-width: none;
+    }
+    .rv { opacity: 0; transform: translateY(1.75rem); }
+    /* ══ SLIDE 01 — CASE STUDY ══ */
+    #case { background: var(--bg); padding: 5rem 3rem 5.5rem; }
+    .case-head { display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-end; }
+    .case-badge-col { flex-shrink: 0; }
+    .case-text-col { flex: 1; min-width: 0; }
+    .case-grid {
+      margin-top: 3.5rem;
+      display: grid; gap: 1.25rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 700px)  { .case-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .case-grid { grid-template-columns: 1fr 1fr 1fr; } }
+    /* Risk card */
+    .rcard {
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 2rem 1.75rem;
+      position: relative; overflow: hidden;
+      transition: border-color .22s, box-shadow .22s, transform .22s;
+    }
+    /* color stripe */
+    .rcard::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    }
+    .rcard.red::before    { background: var(--red); }
+    .rcard.amber::before  { background: var(--amber); }
+    .rcard.blue::before   { background: var(--blue); }
+    .rcard:hover {
+      border-color: var(--hairline-b);
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-4px);
+    }
+    .rc-no {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.32rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.2em; color: var(--ghost);
+    }
+    .rc-title {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: clamp(2.8rem, 5.6vw, 4.2rem);
+      font-weight: 900; line-height: 1.25;
+      margin-top: 0.7rem; color: var(--ink);
+    }
+    .rc-body {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: clamp(1.84rem, 3vw, 2.1rem);
+      font-weight: 400; line-height: 1.95; color: var(--ink-3);
+      margin-top: 0.85rem;
+    }
+    .rc-body strong { color: var(--ink-2); font-weight: 700; }
+    .rc-pill {
+      display: inline-flex; align-items: center; gap: 0.38rem;
+      border-radius: 0.4rem; padding: 0.3rem 0.85rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.24rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      margin-top: 1.5rem;
+    }
+    .rc-pill.red   { background: var(--red-pale);   color: var(--red);   }
+    .rc-pill.amber { background: var(--amber-pale);  color: var(--amber); }
+    .rc-pill.blue  { background: var(--blue-pale);   color: var(--blue);  }
+    /* Full-width insight */
+    .case-insight {
+      grid-column: 1 / -1;
+      background: var(--red-pale);
+      border: 1px solid rgba(220,38,38,0.18);
+      border-left: 4px solid var(--red);
+      border-radius: var(--r-md);
+      padding: 1.75rem 2.25rem;
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: clamp(2rem, 3.6vw, 2.4rem);
+      font-weight: 700; line-height: 1.9; color: var(--ink);
+    }
+    .case-insight strong { color: var(--red); font-weight: 900; }
+    /* ══ SLIDE 02 — ACTIONS ══ */
+    #actions { background: var(--surface); padding: 5rem 3rem 5.5rem; }
+    .act-head { display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-end; }
+    .act-list { list-style: none; margin-top: 3.5rem; }
+    .act-row {
+      display: flex; gap: 1.75rem; align-items: flex-start;
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--hairline);
+      transition: background .18s;
+    }
+    .act-row:last-child { border-bottom: 1px solid var(--hairline); }
+    .act-row:hover { background: rgba(37,99,235,0.02); }
+    .act-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--ghost); width: 3.5rem; flex-shrink: 0; padding-top: 0.35rem;
+    }
+    .act-content { flex: 1; }
+    .act-title {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: clamp(3rem, 6.4vw, 5rem);
+      font-weight: 900; letter-spacing: -0.015em; line-height: 1.2; color: var(--ink);
+    }
+    .act-body {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.3rem);
+      font-weight: 400; line-height: 1.95; color: var(--ink-3);
+      margin-top: 0.65rem; max-width: none;
+    }
+    .act-body strong { font-weight: 700; color: var(--ink-2); }
+    .act-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--green-pale); color: var(--green);
+      border-radius: 0.4rem; padding: 0.3rem 0.85rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.24rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      margin-top: 1.2rem;
+    }
+    .act-arrow {
+      width: 3rem; height: 3rem; flex-shrink: 0;
+      border: 1.5px solid var(--hairline);
+      border-radius: 99px; display: grid; place-items: center;
+      color: var(--ink-3); margin-top: 0.1rem;
+      transition: background .22s, border-color .22s, color .22s, transform .22s;
+    }
+    .act-row:hover .act-arrow {
+      background: var(--blue); border-color: var(--blue); color: #fff;
+      transform: translateX(4px);
+    }
+    /* ══ CLOSING ══ */
+    #closing {
+      background: var(--navy);
+      color: #fff; padding: 6rem 3rem 4.5rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cl-inner { position: relative; z-index: 1; }
+    .cl-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.36rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.22em; color: var(--blue-lt);
+    }
+    .cl-eyebrow-dot { width: 0.38rem; height: 0.38rem; border-radius: 99px; background: var(--blue-lt); }
+    .cl-divider {
+      width: 3rem; height: 2px; background: var(--blue);
+      margin: 1.5rem auto; border-radius: 99px;
+      box-shadow: var(--glow-blue);
+    }
+    .cl-quote {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: clamp(2.6rem, 6.4vw, 5rem);
+      font-weight: 700; line-height: 1.75;
+      color: rgba(255,255,255,0.88); max-width: none; margin: 0 auto; padding: 0 2rem;
+    }
+    .cl-quote strong { font-weight: 900; color: #fff; }
+    .cl-btn {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: var(--blue); color: #fff;
+      border-radius: var(--r-pill);
+      padding: 1.1rem 2.25rem; margin-top: 3rem;
+      font-family: 'Sora', sans-serif;
+      font-size: 1.64rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.18em;
+      box-shadow: 0 0 32px rgba(37,99,235,0.55);
+      transition: background .22s, box-shadow .22s, transform .22s;
+    }
+    .cl-btn:hover {
+      background: var(--blue-lt);
+      box-shadow: 0 0 40px rgba(96,165,250,0.55);
+      transform: translateY(-2px);
+    }
+    .cl-footer {
+      margin-top: 5rem; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem; font-weight: 400;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.25);
+    }
+    /* ══ HERO VIDEO SPLIT ══ */
+    .hero-split {
+      position: relative; z-index: 1;
+      flex: 1; display: flex; gap: 1.75rem;
+      align-items: stretch; margin-top: 1.5rem;
+    }
+    .hero-left {
+      flex: 0 0 48%; display: flex; flex-direction: column; min-width: 0;
+    }
+    .hero-right {
+      flex: 1; min-width: 0; position: relative;
+      border-radius: var(--r-lg); overflow: hidden;
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-lift);
+      background: #000;
+    }
+    .hero-video {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    /* subtle left edge fade so video blends with hero bg */
+    .hero-right::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(to right, rgba(255,255,255,0.06) 0%, transparent 18%);
+    }
+    /* tech corner marks on video frame */
+    .hero-right::after {
+      content: '';
+      position: absolute; top: 1rem; left: 1rem; z-index: 2; pointer-events: none;
+      width: 1.2rem; height: 1.2rem;
+      border-top: 2px solid var(--blue-lt);
+      border-left: 2px solid var(--blue-lt);
+      opacity: 0.55;
+    }
+    .hero-video-br {
+      position: absolute; bottom: 1rem; right: 1rem; z-index: 2;
+      width: 1.2rem; height: 1.2rem;
+      border-bottom: 2px solid var(--blue-lt);
+      border-right: 2px solid var(--blue-lt);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .hero-video-label {
+      position: absolute; bottom: 1.25rem; left: 1.4rem; z-index: 2;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.4);
+      pointer-events: none;
+    }
+    @media (max-width: 900px) {
+      .hero-split { flex-direction: column; }
+      .hero-right  { min-height: 55vw; flex: 0 0 auto; }
+    }
+    @media (max-width: 640px) {
+      .hero-right { min-height: 60vw; }
+    }
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 640px) {
+      #hero, #case, #actions, #closing { padding-left: 1.4rem; padding-right: 1.4rem; }
+      #hero { padding-top: 1.8rem; padding-bottom: 2.5rem; }
+      #hero::after { left: 1.4rem; right: 1.4rem; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      .case-head, .act-head { flex-direction: column; align-items: flex-start; }
+    }
+    /* ══ REDUCED MOTION ══ */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-row-inner, .hero-en-inner, .stk-inner,
+      .hero-desc, .hero-chips, .rv { opacity: 1 !important; transform: none !important; }
+      #loader .ld-wrap { opacity: 1 !important; }
+    }
+  
+   
+   /* ── Hero blueprint placeholder (no video) ── */
+   .hero-visual-placeholder {
+     width: 100%; height: 100%; position: relative;
+     background: #0a1628;
+     display: flex; align-items: center; justify-content: center;
+     overflow: hidden;
+   }
+   .hvp-grid {
+     position: absolute; inset: 0; pointer-events: none;
+     background-image:
+       linear-gradient(rgba(37,99,235,0.07) 1px, transparent 1px),
+       linear-gradient(90deg, rgba(37,99,235,0.07) 1px, transparent 1px);
+     background-size: 3rem 3rem;
+   }
+   .hvp-content {
+     position: relative; z-index: 2;
+     display: flex; align-items: center; justify-content: center;
+   }
+   .hvp-ring {
+     position: absolute; border-radius: 50%;
+     border: 1px solid rgba(37,99,235,0.3);
+     top: 50%; left: 50%; transform: translate(-50%,-50%);
+   }
+   .hvp-ring-1 { width: 8rem;  height: 8rem;  border-color: rgba(37,99,235,0.45); }
+   .hvp-ring-2 { width: 14rem; height: 14rem; border-color: rgba(37,99,235,0.25); }
+   .hvp-ring-3 { width: 20rem; height: 20rem; border-color: rgba(37,99,235,0.12); }
+   .hvp-center-dot {
+     width: 2.5rem; height: 2.5rem; border-radius: 50%;
+     background: var(--blue);
+     box-shadow: 0 0 28px rgba(37,99,235,0.8), 0 0 60px rgba(37,99,235,0.4);
+     position: relative; z-index: 1;
+   }
+   .hvp-label-top {
+     position: absolute; top: -5rem; left: 50%; transform: translateX(-50%);
+     font-family: 'Space Mono', monospace;
+     font-size: 0.75rem; font-weight: 700; letter-spacing: 0.25em;
+     text-transform: uppercase; color: rgba(37,99,235,0.7);
+     white-space: nowrap;
+   }
+   .hvp-label-bot {
+     position: absolute; bottom: -5rem; left: 50%; transform: translateX(-50%);
+     font-family: 'Space Mono', monospace;
+     font-size: 0.65rem; font-weight: 400; letter-spacing: 0.18em;
+     text-transform: uppercase; color: rgba(255,255,255,0.25);
+     white-space: nowrap;
+   }
+   @keyframes hvp-scan { 0% { top: 0; } 100% { top: 100%; } }
+   .hvp-scan-line {
+     position: absolute; left: 0; right: 0; height: 1px; z-index: 3;
+     background: linear-gradient(to right, transparent 0%, var(--blue) 40%, var(--blue-lt) 50%, var(--blue) 60%, transparent 100%);
+     opacity: 0.5;
+     animation: hvp-scan 4s ease-in-out infinite;
+   }
+   .hvp-h-line {
+     position: absolute; left: 8%; right: 8%; height: 1px;
+     background: rgba(37,99,235,0.12);
+   }
+   .hvp-h-1 { top: 30%; } .hvp-h-2 { top: 70%; }
+   .hvp-v-line {
+     position: absolute; top: 8%; bottom: 8%; width: 1px;
+     background: rgba(37,99,235,0.12);
+   }
+   .hvp-v-1 { left: 30%; } .hvp-v-2 { left: 70%; }
+   /* ── MoM Popup（無遮罩，按鈕正下方） ── */
+   .mom-wrap { display: flex; flex-direction: column; align-items: center; }
+   .mom-popup {
+     display: none; margin-top: 1.75rem; position: relative;
+     border-radius: 1rem; overflow: hidden;
+     box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+   }
+   .mom-popup.open {
+     display: block;
+     animation: momIn .28s cubic-bezier(.22,1,.36,1);
+   }
+   @keyframes momIn {
+     from { opacity:0; transform: scale(.9) translateY(16px); }
+     to   { opacity:1; transform: scale(1)  translateY(0); }
+   }
+   .mom-popup img {
+     display: block;
+     width: min(720px, 90vw);
+     height: auto;
+   }
+   .mom-close {
+     position: absolute; top: 10px; right: 12px;
+     width: 36px; height: 36px;
+     background: rgba(0,0,0,0.55); border: none; border-radius: 50%;
+     color: #fff; font-size: 20px; line-height: 1;
+     cursor: pointer; display: flex; align-items: center; justify-content: center;
+     transition: background .18s; z-index: 2;
+   }
+   .mom-close:hover { background: rgba(220,38,38,0.85); }
+   /* ── MoM Modal ── */
+   .mom-overlay {
+     display: none; position: fixed; inset: 0; z-index: 9999;
+     background: rgba(0,0,0,0.72);
+     align-items: center; justify-content: center;
+     padding: 1.5rem;
+   }
+   .mom-overlay.open { display: flex; }
+   .mom-box {
+     position: relative; max-width: 90vw; max-height: 88vh;
+     border-radius: 1rem; overflow: hidden;
+     box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+     animation: momIn .28s cubic-bezier(.22,1,.36,1);
+   }
+   @keyframes momIn {
+     from { opacity:0; transform: scale(.88) translateY(24px); }
+     to   { opacity:1; transform: scale(1)  translateY(0); }
+   }
+   .mom-box img { display: block; max-width: 90vw; max-height: 82vh; object-fit: contain; }
+   .mom-close {
+     position: absolute; top: 10px; right: 12px;
+     width: 36px; height: 36px;
+     background: rgba(0,0,0,0.55); border: none; border-radius: 50%;
+     color: #fff; font-size: 20px; line-height: 1;
+     cursor: pointer; display: flex; align-items: center; justify-content: center;
+     transition: background .18s;
+   }
+   .mom-close:hover { background: rgba(220,38,38,0.85); }
+   </style>
+</head>
+<body style="background:#f0f6fa;">
+   <!-- OLD HEADER (Tailwind-free plain CSS) -->
+   <div class="risk-header-wrap">
+   <header class="risk-header">
+     <div class="risk-header-card">
+       <div class="risk-header-img-wrap">
+         <img src="https://i.urusai.cc/5RbZ9.png" alt="專案風險矩陣底圖">
+         <div class="risk-header-title-wrap">
+           <h1 class="risk-header-title">專案風險分析與應對策略</h1>
+         </div>
+       </div>
+     </div>
+     <div class="risk-status-badge">
+       <div class="risk-status-dot"></div>
+       <span class="risk-status-text">狀態監控：主動警戒與防禦</span>
+     </div>
+   </header>
+   </div>
+   <!-- NEW CONTENT -->
+<style>
+.risk-latest {
+  max-width: 1360px;
+  margin: 0 auto 72px;
+  padding: 0 36px 56px;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  color: #172033;
+}
+.risk-latest * { box-sizing: border-box; }
+.risk-panel {
+  background: #fff;
+  border: 1px solid #d9e4ed;
+  border-radius: 26px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+  padding: 45px;
+  margin-bottom: 36px;
+}
+.risk-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #b42318;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+.risk-kicker::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #ef4444;
+}
+.risk-section-title {
+  margin: 0 0 18px;
+  font-size: 42px;
+  line-height: 1.16;
+  font-weight: 900;
+  color: #111827;
+  letter-spacing: 0;
+}
+.risk-note {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.65;
+  font-weight: 700;
+  color: #334155;
+}
+.delay-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 29px;
+}
+.delay-card {
+  min-height: 343px;
+  border-radius: 22px;
+  padding: 32px;
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+.delay-code {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.delay-code strong {
+  display: block;
+  font-size: 34px;
+  line-height: 1.1;
+  color: #111827;
+  font-family: 'Sora', 'Noto Sans TC', sans-serif;
+}
+.delay-code span {
+  display: inline-flex;
+  align-items: center;
+  min-width: 96px;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 22px;
+  font-weight: 900;
+}
+.delay-subtitle {
+  font-size: 24px;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+.delay-body {
+  font-size: 21px;
+  line-height: 1.55;
+  font-weight: 700;
+  color: #475569;
+}
+.cause-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 26px;
+}
+.cause-step {
+  position: relative;
+  min-height: 185px;
+  padding: 34px 32px;
+  border-radius: 22px;
+  background: #f8fafc;
+  border: 1px solid #dbe6ef;
+}
+.cause-step h3 {
+  margin: 0 0 14px;
+  font-size: 28px;
+  font-weight: 900;
+  color: #0f172a;
+}
+.cause-step p {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.55;
+  font-weight: 700;
+  color: #475569;
+}
+.risk-warning {
+  margin-top: 29px;
+  border-left: 8px solid #dc2626;
+  background: #fff1f2;
+  color: #991b1b;
+  border-radius: 18px;
+  padding: 29px 34px;
+  font-size: 25px;
+  line-height: 1.55;
+  font-weight: 900;
+}
+.risk-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  margin-top: 26px;
+}
+.risk-type {
+  min-height: 235px;
+  border-radius: 22px;
+  padding: 34px;
+  border: 1px solid #dbe6ef;
+  background: #ffffff;
+}
+.risk-type.good { border-top: 8px solid #2563eb; }
+.risk-type.bad { border-top: 8px solid #dc2626; }
+.risk-type h3 {
+  margin: 0 0 12px;
+  font-size: 30px;
+  font-weight: 900;
+  color: #111827;
+}
+.risk-type p {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.6;
+  font-weight: 700;
+  color: #475569;
+}
+.defense-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 29px;
+  align-items: stretch;
+}
+.defense-flow {
+  min-height: 402px;
+  border-radius: 24px;
+  padding: 37px;
+  background: #111827;
+  color: #fff;
+}
+.defense-flow h3 {
+  margin: 0 0 18px;
+  font-size: 32px;
+  font-weight: 900;
+}
+.flow-box {
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 18px;
+  padding: 24px 26px;
+  margin-bottom: 17px;
+  font-size: 22px;
+  line-height: 1.45;
+  font-weight: 800;
+  background: rgba(255,255,255,0.08);
+}
+.flow-decision {
+  background: #fef3c7;
+  color: #78350f;
+}
+.defense-summary {
+  display: grid;
+  gap: 16px;
+}
+.step-card {
+  min-height: 185px;
+  border-radius: 22px;
+  padding: 32px 34px;
+  border: 1px solid #dbe6ef;
+  background: #f8fafc;
+}
+.step-card h3 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 900;
+  color: #111827;
+}
+.step-card p {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.55;
+  font-weight: 700;
+  color: #475569;
+}
+.risk-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 18px;
+  font-size: 20px;
+  margin-top: 22px;
+}
+.risk-table th {
+  background: #1f2937;
+  color: #fff;
+  padding: 19px 17px;
+  text-align: left;
+  font-weight: 900;
+}
+.risk-table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  color: #334155;
+  font-weight: 700;
+}
+.risk-table tr:nth-child(even) td { background: #f8fafc; }
+.closing-command {
+  min-height: 178px;
+  border-radius: 26px;
+  padding: 38px 43px;
+  background: #2d160b;
+  color: #fff;
+  box-shadow: 0 24px 60px rgba(45, 22, 11, 0.2);
+}
+.closing-command h2 {
+  margin: 0 0 14px;
+  font-size: 40px;
+  line-height: 1.18;
+  font-weight: 900;
+}
+.closing-command p {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.65;
+  font-weight: 800;
+}
+@media (max-width: 960px) {
+  .delay-grid, .cause-flow, .risk-two-col, .defense-grid { grid-template-columns: 1fr; }
+  .risk-section-title { font-size: 34px; }
+  .risk-note, .closing-command p { font-size: 21px; }
+}
+</style>
+<main class="risk-latest">
+  <section class="risk-panel">
+    <div class="risk-kicker">延誤風險</div>
+    <h2 class="risk-section-title">各專案關鍵子系統落後狀態</h2>
+    <p class="risk-note">外部土建與界面資料延遲已造成多個系統被動落後，但需同步區分合理受迫性延誤與分包商投機性延誤，避免後續 EOT 與成本責任被轉嫁至公司。</p>
+    <div class="delay-grid">
+      <article class="delay-card">
+        <div class="delay-code"><strong>TYGL</strong><span>5.45%</span></div>
+        <div class="delay-subtitle">月台門 PSD</div>
+        <div class="delay-body">北七站天花板與土建未如期移交，設備無法進場；EOT2 展延天數與現場脫節。</div>
+      </article>
+      <article class="delay-card">
+        <div class="delay-code"><strong>RKM01 - 2B</strong><span>1.31%</span></div>
+        <div class="delay-subtitle">AFC 與供電 PSY</div>
+        <div class="delay-body">RK7/RK8 機房交付落後；供電 BSS7 施工落後；AFC 需配合 RLM01 原型機測試延遲製造。</div>
+      </article>
+      <article class="delay-card">
+        <div class="delay-code"><strong>YM01</strong><span>6.63%</span></div>
+        <div class="delay-subtitle">號誌 SIG 與車輛 RST</div>
+        <div class="delay-body">SIG 受土建及軌道界面資料提供延遲影響；RST 仍有 33 份 N2 審查中。</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="risk-panel">
+    <div class="risk-kicker">落後原因歸納</div>
+    <h2 class="risk-section-title">土建延遲的骨牌效應</h2>
+    <div class="cause-flow">
+      <div class="cause-step">
+        <h3>外部土建延遲</h3>
+        <p>高架與地下車站交付逾期、RK2-RK8 土建與機房交付延遲、軌道定線資料延遲。</p>
+      </div>
+      <div class="cause-step">
+        <h3>終端與介面受阻</h3>
+        <p>終端設備無法進場安裝、BSS7 供電設施施工停滯、系統設計與審查停滯。</p>
+      </div>
+      <div class="cause-step">
+        <h3>被動數據落後</h3>
+        <p>導致 COM、PSD、SIG、PSY 等子系統進度出現被動落後。</p>
+      </div>
+    </div>
+    <div class="risk-warning">核心問題：外部延誤是事實，但部分分包商正利用此事實進行不當的時程操作。</div>
+  </section>
+
+  <section class="risk-panel">
+    <div class="risk-kicker">商業風險界定</div>
+    <h2 class="risk-section-title">必須切開「受迫性延誤」與「投機性延誤」</h2>
+    <div class="risk-two-col">
+      <article class="risk-type good">
+        <h3>合理的受迫性延誤</h3>
+        <p>限於現場安裝、土建界面銜接等，因業主移交遲延導致無法施作之工項。</p>
+      </article>
+      <article class="risk-type bad">
+        <h3>不合理的投機性延誤</h3>
+        <p>設備生產製造、廠內測試、設計活動等根本不受土建進場影響之工項，分包商不得以土建遲延作為擅自展延理由。</p>
+      </article>
+    </div>
+    <div class="risk-warning">風險警告：若放任此行為，將導致公司面臨龐大的 EOT 索賠與成本溢出風險。</div>
+  </section>
+
+  <section class="risk-panel">
+    <div class="risk-kicker">防禦 STEP 1</div>
+    <h2 class="risk-section-title">嚴格界定「共同延誤」</h2>
+    <div class="defense-grid">
+      <div class="defense-flow">
+        <h3>判斷流程</h3>
+        <div class="flow-box">分包商推遲非現場安裝之工項，例如製造、測試或設計。</div>
+        <div class="flow-box flow-decision">業主是否有白紙黑字發文指示要求暫緩？</div>
+        <div class="flow-box">Yes：合法順延。</div>
+        <div class="flow-box">No：定調為共同延誤，列入追責與倒扣依據。</div>
+      </div>
+      <div class="defense-summary">
+        <div class="step-card">
+          <h3>阻斷免責保護傘</h3>
+          <p>只要分包商擅自順延不受土建影響之工項，應全面阻斷其將「土建延誤」作為免責理由的企圖。</p>
+        </div>
+        <div class="step-card">
+          <h3>正式留下紀錄</h3>
+          <p>針對非現場工項展延，應建立函文、會議紀錄與審查紀錄等證據，避免後續爭議被模糊化。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="risk-panel">
+    <div class="risk-kicker">防禦 STEP 2</div>
+    <h2 class="risk-section-title">強制建立清單帳目</h2>
+    <table class="risk-table" aria-label="共同延誤清單帳目">
+      <thead>
+        <tr>
+          <th>系統類別</th>
+          <th>分包商</th>
+          <th>受阻工項</th>
+          <th>累積共同延誤天數</th>
+          <th>究責存證狀態</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SIG 號誌</td>
+          <td>西門子 Siemens</td>
+          <td>廠內測試</td>
+          <td>42 天</td>
+          <td>已發文</td>
+        </tr>
+        <tr>
+          <td>RST 車輛</td>
+          <td>現代樂鐵 Rotem</td>
+          <td>生產製造</td>
+          <td>35 天</td>
+          <td>已發文</td>
+        </tr>
+        <tr>
+          <td>PSY 供電</td>
+          <td>韓商樂星電氣 LSE</td>
+          <td>設計審查</td>
+          <td>18 天</td>
+          <td>準備中</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="cause-flow">
+      <div class="cause-step"><h3>按系統分類、按廠商歸戶</h3><p>每一項延誤均需對應系統、廠商與受阻工項。</p></div>
+      <div class="cause-step"><h3>精確記錄累積天數</h3><p>共同延誤天數應持續更新，作為結算與扣款基礎。</p></div>
+      <div class="cause-step"><h3>主動發文留下鐵證</h3><p>所有究責動作以正式函文、會議紀錄與附件證據留存。</p></div>
+    </div>
+  </section>
+
+  <section class="risk-panel">
+    <div class="risk-kicker">防禦 STEP 3</div>
+    <h2 class="risk-section-title">結算與強制倒扣機制</h2>
+    <div class="cause-flow">
+      <div class="cause-step"><h3>分包商追加 EOT 索賠</h3><p>分包商若提出展延或費用主張，需先回到共同延誤清單檢核責任歸屬。</p></div>
+      <div class="cause-step"><h3>清單帳目實體鐵證</h3><p>以系統、廠商、受阻工項、累積天數與發文狀態作為結算依據。</p></div>
+      <div class="cause-step"><h3>強制倒扣</h3><p>衍生費用依共同延誤天數，直接從該分包商工程款項中倒扣。</p></div>
+    </div>
+    <div class="closing-command">
+      <h2>管理指示</h2>
+      <p>楊總指示：「你要這樣做可以啦，共同展延是從你那邊扣。」後續應以共同延誤清單作為商務結算依據，避免分包商以外部土建延遲掩護自身可歸責延誤。</p>
+    </div>
+  </section>
+</main>
+<script>
+function _rH(){
+  var h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+  if (window.parent !== window) window.parent.postMessage({type:'iframeH', h:h}, '*');
+}
+window.addEventListener('load', function(){ _rH(); setTimeout(_rH,600); setTimeout(_rH,1800); });
+<\/script>
+</body>
+</html>`;
+    const blob = new Blob([html], { type: 'text/html' });
+    _blobUrl = URL.createObjectURL(blob);
+    openTaskBoard(_blobUrl, '風險控管措施');
+  }
+  // ──任務看板：Blob URL 載入 iframe ──
+  function openTaskPage() {
+    const html = `<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+   <title>任務看板·代辦清單</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+   <style>
+       * { margin: 0; padding: 0; box-sizing: border-box; }
+       body {
+           background: linear-gradient(145deg, #f0f4fa 0%, #e9eef4 100%);
+           font-family: 'Noto Sans TC', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+           min-height: 100vh;
+           padding: 1.25rem 0.75rem 2rem;
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+           justify-content: flex-start;
+           color: #1a2b3c;
+       }
+       .board-container {
+           max-width: 1900px;
+           width: min(100%, calc(100vw - 24px));
+           background: rgba(255, 255, 255, 0.45);
+           backdrop-filter: blur(4px);
+           -webkit-backdrop-filter: blur(4px);
+           border-radius: 48px 48px 36px 36px;
+           padding: 2rem clamp(1.25rem, 2vw, 2.75rem) 2.5rem;
+           box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25), inset 0 1px 2px rgba(255,255,255,0.7);
+           border: 1px solid rgba(255,255,255,0.6);
+       }
+       .dashboard-header {
+           position: relative;
+           width: 100%;
+           height: 286px;
+           background-image: url('https://i.urusai.cc/HnVVb.jpg');
+           background-size: cover;
+           background-position: center 42%;
+           border-radius: 36px;
+           margin-bottom: 2.2rem;
+           box-shadow: 0 15px 30px -10px rgba(0,0,0,0.2);
+           border: 1px solid rgba(255,255,255,0.5);
+           overflow: hidden;
+       }
+       .header-content {
+           position: absolute;
+           bottom: 45px;
+           left: 4%;
+           display: flex;
+           align-items: center;
+           justify-content: flex-start;
+           z-index: 10;
+       }
+       .dashboard-header h1 {
+           font-size: 2.21rem;
+           font-weight: 800;
+           color: #1f3a5f;
+           margin: 0;
+           display: flex;
+           align-items: center;
+           gap: 12px;
+           background: rgba(255,255,255,0.85);
+           backdrop-filter: blur(10px);
+           -webkit-backdrop-filter: blur(10px);
+           padding: 0.5rem 2rem 0.5rem 0.5rem;
+           border-radius: 50px;
+           box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+           border: 2px solid rgba(255,255,255,0.9);
+           letter-spacing: 1px;
+       }
+       .dashboard-header h1 span {
+           font-size: 1.87rem;
+           background: white;
+           padding: 0.4rem 1.2rem;
+           border-radius: 50px;
+           box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+       }
+       .kanban-grid {
+           display: grid;
+            grid-template-columns: repeat(4, 350px);
+            gap: clamp(1.35rem, 1.8vw, 2.3rem);
+            margin-top: 0.8rem;
+            justify-content: center;
+            align-items: start;
+        }
+       .column {
+           background: rgba(255,255,255,0.7);
+           backdrop-filter: blur(8px);
+           -webkit-backdrop-filter: blur(8px);
+           border-radius: 32px;
+           padding: 1.55rem clamp(1.15rem, 1.2vw, 1.7rem) 1.9rem;
+           box-shadow: 0 20px 35px -10px rgba(0,25,50,0.2), inset 0 0 0 1px rgba(255,255,255,0.8);
+           transition: transform 0.15s ease, box-shadow 0.2s;
+           display: flex;
+           flex-direction: column;
+           height: fit-content;
+       }
+       .column:hover { box-shadow: 0 28px 40px -12px rgba(0,45,80,0.3); transform: translateY(-3px); }
+       .column-header {
+            font-size: 1.45rem;
+           font-weight: 700;
+           padding: 0 0.5rem 1rem 0.5rem;
+           margin: 0 0 0.8rem 0;
+           border-bottom: 4px solid;
+           display: flex;
+           align-items: center;
+           justify-content: space-between;
+           letter-spacing: 0.5px;
+           color: #0b2a41;
+       }
+       .column-header .count {
+           background: #0b2a41;
+           color: white;
+            font-size: 1.1rem;
+           font-weight: 600;
+            min-width: 2.45rem;
+            height: 2.45rem;
+           border-radius: 30px;
+           display: inline-flex;
+           align-items: center;
+           justify-content: center;
+           padding: 0 0.2rem;
+           box-shadow: inset 0 -2px 0 rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.2);
+           border: 1px solid rgba(255,255,255,0.3);
+       }
+       .header-title-container { display: flex; align-items: center; }
+       .header-text-group { display: flex; flex-direction: column; line-height: 1.1; }
+       .header-zh { font-size: 0.85em; }
+       .header-en { font-size: 0.4675em; font-weight: 700; opacity: 0.6; letter-spacing: 1px; margin-top: 2px; }
+       .column:nth-child(1) .column-header { border-bottom-color: #2a6f97; }
+       .column:nth-child(1) .column-header .count { background: #2a6f97; }
+       .column:nth-child(2) .column-header { border-bottom-color: #e68a2e; }
+       .column:nth-child(2) .column-header .count { background: #c9741e; }
+       .column:nth-child(3) .column-header { border-bottom-color: #9b5fa0; }
+       .column:nth-child(3) .column-header .count { background: #7e4a83; }
+       .column:nth-child(4) .column-header { border-bottom-color: #2f8f6b; }
+       .column:nth-child(4) .column-header .count { background: #1f7253; }
+       .card-list { display: flex; flex-direction: column; gap: 1.2rem; }
+       .card {
+           background: linear-gradient(145deg, #fffca8 0%, #ffeb6b 100%);
+           border-radius: 2px 0 12px 2px;
+           width: 100%;
+           padding: 1.6rem clamp(1.65rem, 1.45vw, 2.15rem);
+           font-family: 'Noto Sans TC', sans-serif;
+            font-size: 22px;
+           font-weight: 400;
+           color: black;
+           line-height: 1.55;
+           border: none;
+           border-bottom: 2px solid rgba(200,180,50,0.2);
+           transition: all 0.2s ease-out;
+           position: relative;
+           filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.12));
+           clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+           display: flex;
+           align-items: flex-start;
+           gap: 8px;
+       }
+       .card::after {
+           content: "";
+           position: absolute;
+           top: 0; right: 0;
+           width: 24px; height: 24px;
+           background: linear-gradient(225deg, #fae67a 20%, #cca218 100%);
+           border-bottom-left-radius: 4px;
+           box-shadow: -2px 2px 5px rgba(0,0,0,0.2);
+       }
+       .card:hover {
+           filter: drop-shadow(4px 8px 12px rgba(0,0,0,0.15));
+           background: linear-gradient(145deg, #ffffb8 0%, #ffef7c 100%);
+           transform: translateY(-4px) scale(1.02);
+           z-index: 10;
+       }
+        .card::before { content: "●"; color: #a89432; font-size: 22px; opacity: 0.8; flex-shrink: 0; margin-top: -2px; }
+       .card-text { flex: 1; }
+       .card-title {
+           font-family: 'Noto Sans TC', sans-serif;
+            font-size: 26px;
+           font-weight: 900;
+           color: red;
+           display: block;
+           margin-bottom: 0.4rem;
+           border-bottom: 1px dashed rgba(168,148,50,0.4);
+           padding-bottom: 0.2rem;
+       }
+       @media screen and (max-width: 1200px) { .kanban-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+       @media screen and (max-width: 768px) {
+           .board-container { width: min(100%, calc(100vw - 16px)); padding: 1rem; border-radius: 32px 32px 24px 24px; }
+           .dashboard-header { height: 242px; background-position: center 42%; }
+           .header-content { flex-direction: column; bottom: 15px; left: 50%; transform: translateX(-50%); }
+           .kanban-grid { grid-template-columns: 1fr; }
+           .card { font-size: 20px; }
+           .card-title { font-size: 24px; }
+       }
+       .glass-icon { font-size: 1.53rem; margin-right: 10px; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1)); }
+       /* ── 與律師討論 accordion ── */
+       .lawyer-card { flex-direction: column; align-items: flex-start; }
+       .lawyer-card .card-text { width: 100%; }
+       .accordion-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; width: 100%; }
+       .acc-item { border-radius: 8px; overflow: hidden; }
+       .acc-btn {
+           width: 100%; display: flex; justify-content: space-between; align-items: center;
+           background: rgba(168,148,50,0.18); border: 1px solid rgba(168,148,50,0.35);
+           border-radius: 8px; padding: 10px 14px;
+           font-size: 24px; font-weight: 700; color: #1a1a00;
+           cursor: pointer; font-family: 'Noto Sans TC', sans-serif;
+           text-align: left; transition: background 0.2s;
+       }
+       .acc-btn:hover { background: rgba(168,148,50,0.30); }
+       .acc-arrow { transition: transform 0.28s; display: inline-block; font-size: 14px; opacity: 0.7; }
+       .acc-btn.open .acc-arrow { transform: rotate(180deg); }
+       .acc-body {
+           max-height: 0; overflow: hidden;
+           transition: max-height 0.38s ease, padding 0.2s;
+           background: rgba(255,255,255,0.45);
+           font-size: 22px; line-height: 1.75; color: #333;
+           padding: 0 14px; border-radius: 0 0 8px 8px;
+       }
+       .acc-body.open { max-height: 400px; padding: 10px 14px 12px; }
+   <\/style>
+</head>
+<body>
+   <div class="board-container">
+       <div class="dashboard-header">
+           <div class="header-content">
+               <h1><span>📋</span>任務看板</h1>
+           </div>
+       </div>
+       <div class="kanban-grid">
+           <div class="column">
+               <div class="column-header">
+                   <div class="header-title-container">
+                       <span class="glass-icon">📌</span>
+                       <div class="header-text-group">
+                           <span class="header-zh">待辦事項</span>
+                           <span class="header-en">TO DO</span>
+                       </div>
+                   </div>
+                   <span class="count">1</span>
+               </div>
+               <div class="card-list">
+                   <div class="card"><span class="card-text"><span class="card-title">總部稽核（IA）：</span>明年的 <span style="color:red;font-weight:900;">1 月</span> 辦理（<span style="color:red;font-weight:900;">1 月 11 日至 1 月 29 日</span> 來台三週）。</span></div>
+               </div>
+           </div>
+           <div class="column">
+               <div class="column-header">
+                   <div class="header-title-container">
+                       <span class="glass-icon">⚙️</span>
+                       <div class="header-text-group">
+                           <span class="header-zh">進行中</span>
+                           <span class="header-en">In Progress</span>
+                       </div>
+                   </div>
+                   <span class="count">5</span>
+               </div>
+               <div class="card-list">
+                   <div class="card"><span class="card-text"><span class="card-title">請求工期展延衍生費用相關資料：</span>專案彙整第三階段資料收集(相關倉儲費用，人事費用等單據)。</span></div>
+                   <div class="card"><span class="card-text"><span class="card-title">合約管理資料夾辦理情形：</span>合約管理組持續彙整文件(資料上傳區)。合約經理逐一審閱內容(資料整理區)。</span></div>
+                   <div class="card"><span class="card-text"><span class="card-title">專案關注事項發文：</span>每月管理會議中檢核各專案是否已發出這些包含天數的警告公文，若無發文則會被記錄並持續追蹤。</span></div>
+                   <div class="card"><span class="card-text"><span class="card-title">合約管理周報：</span>包含爭議處理及合約風險二大議題，指派專人控管議題收發文及追蹤後續進展。</span></div>
+                   <div class="card lawyer-card"><span class="card-text"><span class="card-title">與律師討論：</span><div class="accordion-list"><div class="acc-item"><button class="acc-btn" onclick="toggleAcc(this)"><span>RK 爭議處理</span><span class="acc-arrow">▼</span></button><div class="acc-body">R24尾軌線型調整、KRTC主張進入既有場域收費議題、第一階段機電系統工程臨時用電第四期電費相關費用、土建遲延致工期展延暨求償策略、Phase 2A EOT-2 倉儲費用求償議題、Phase 2A EOT-2 閒置人力費用求償議題等。</div></div><div class="acc-item"><button class="acc-btn" onclick="toggleAcc(this)"><span>RL 爭議處理</span><span class="acc-arrow">▼</span></button><div class="acc-body">KRTC主張進入既有場域收費議題</div></div><div class="acc-item"><button class="acc-btn" onclick="toggleAcc(this)"><span>YM 爭議處理</span><span class="acc-arrow">▼</span></button><div class="acc-body">土建遲延致工期展延暨求償策略</div></div></div></span></div>
+               </div>
+           </div>
+           <div class="column">
+               <div class="column-header">
+                   <div class="header-title-container">
+                       <span class="glass-icon">🔍</span>
+                       <div class="header-text-group">
+                           <span class="header-zh">審查中</span>
+                           <span class="header-en">REVIEW</span>
+                       </div>
+                   </div>
+                   <span class="count">4</span>
+               </div>
+               <div class="card-list">
+                   <div class="card"><span class="card-text"><span class="card-title">內部審閱提供給遠拓之資料：</span>提供給遠拓的資料目前正進行內部收集及審閱(相關倉儲費用，人事費用等單據)。</span></div>
+                   <div class="card"><span class="card-text"><span class="card-title">公文須標明累積天數：</span>日後若專案被迫調整或配合機關調整 CBS，對業主的主動發文中務必明確標示「累積延遲天數」。</span></div>
+                   <div class="card"><span class="card-text"><span class="card-title">發文警告落後之下包商：</span>針對進度落後的子系統，專案必須「每月固定」發文警告，並在函文中載明其累積遲延天數及逾期罰款之要求。</span></div>
+                   <div class="card"><span class="card-text"><span class="card-title">防禦「共同展延」風險：</span>定期於公文記錄「累計延遲天數」與「非我方因素」，可防堵「共同展延」究責，保障我方索賠權。</span></div>
+               </div>
+           </div>
+           <div class="column">
+               <div class="column-header">
+                   <div class="header-title-container">
+                       <span class="glass-icon">✅</span>
+                       <div class="header-text-group">
+                           <span class="header-zh">已完成</span>
+                           <span class="header-en">DONE</span>
+                       </div>
+                   </div>
+                   <span class="count">0</span>
+               </div>
+               <div class="card-list">
+               </div>
+           </div>
+       </div>
+       <div style="margin-top:2.5rem;text-align:right;opacity:0.6;font-weight:500;font-size:1.02rem;color:#1a3857;border-top:2px solid rgba(90,140,200,0.3);padding-top:1rem;">
+           <span style="background:rgba(255,255,255,0.5);padding:0.4rem 1.2rem;border-radius:40px;">📄工程處 | 合約管理組 | 品保部跨部門協作</span>
+       </div>
+   </div>
+   <script>
+       (function() {
+           const cards = document.querySelectorAll('.card');
+           cards.forEach(card => {
+               card.addEventListener('dblclick', function() {
+                   this.style.backgroundColor = '#ffe135';
+                   setTimeout(() => this.style.backgroundColor = '', 200);
+               });
+           });
+       })();
+       function toggleAcc(btn) {
+           var body = btn.nextElementSibling;
+           var isOpen = btn.classList.contains('open');
+           btn.classList.toggle('open', !isOpen);
+           body.classList.toggle('open', !isOpen);
+           setTimeout(function(){ if(window.parent!==window) window.parent.postMessage({type:'iframeH',h:document.documentElement.scrollHeight},'*'); }, 420);
+       }
+              function _rH(){var h=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);if(window.parent!==window)window.parent.postMessage({type:'iframeH',h:h},'*');}window.addEventListener('load',function(){_rH();setTimeout(_rH,600);setTimeout(_rH,1800);setTimeout(_rH,4000);});
+   <\/script>
+</body>
+</html>`;
+    const blob = new Blob([html], { type: 'text/html' });
+    _blobUrl = URL.createObjectURL(blob);
+    openTaskBoard(_blobUrl, '任務看板');
+  }
+  // ──部門品質目標執行進度：Blob URL 載入 iframe ──
+  function openKPIPage() {
+    const html = `<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 專案進度與品質目標</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <style>
+        html, body {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow-x: hidden;
+            font-family: 'Helvetica Neue', Arial, 'Microsoft JhengHei', sans-serif;
+            background-color: #f8fafc;
+            background-image: linear-gradient(rgba(220,230,240,0.6) 1px,transparent 1px), linear-gradient(90deg,rgba(220,230,240,0.6) 1px,transparent 1px);
+            background-size: 40px 40px;
+            color: #000000; font-size: 1.15rem; font-weight: 700; line-height: 1.6;
+        }
+        .container-glass {
+            background: rgba(255,255,255,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.6); border-top: 1px solid rgba(255,255,255,0.8);
+            border-radius: 0; padding: 4rem 5%; margin-bottom: 0; width: 100%; position: relative;
+        }
+        h1 {
+            background-image: url('https://i.urusai.cc/TXGtL.gif');
+            background-size: cover; background-position: center;
+            color: #ffffff; font-size: 3.57rem; font-weight: 900;
+            border-bottom: 4px solid #3b82f6;
+            margin: 0; padding: 6rem 5%; border-radius: 0; width: 100%;
+            text-align: center;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.9),-1px -1px 4px rgba(0,0,0,0.5);
+            display: flex; align-items: center; justify-content: center; gap: 1.5rem; position: relative;
+        }
+        h1 svg { color: #ff4d4d; filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.8)); }
+        h2 { color: #b91c1c; font-size: 1.7rem; margin-top: 1.5rem; margin-bottom: 1rem; display: flex; align-items: center; animation: text-pulse 3s infinite alternate ease-in-out; }
+        @keyframes text-pulse { 0% { text-shadow: 0 0 0px rgba(220,38,38,0); } 100% { text-shadow: 0 0 12px rgba(220,38,38,0.4); } }
+        h2::before { content: "➢"; color: #dc2626; margin-right: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; background-color: #ffffff; box-shadow: 0 8px 16px rgba(0,0,0,0.08); }
+        th, td { border: 2px solid #94a3b8; padding: 1.2rem; text-align: center; vertical-align: middle; color: #000000; word-break: break-word; }
+        .text-left { text-align: left; }
+        .header-blue th { background-color: #4a7ebb; color: #ffffff; border: 2px solid #ffffff; font-size: 1.275rem; }
+        .header-light-blue th, .header-light-blue td.bg-light-blue { background-color: #b4c6e7; font-size: 1.275rem; }
+        .header-gray th { background-color: #d9e1f2; font-size: 1.275rem; }
+        .dept-title { font-size: 1.06rem; }
+        .bg-light-blue { background-color: #b4c6e7; }
+        .bg-lighter-blue { background-color: #d9e1f2; }
+        .mark-yellow { background-color: #ffff00; color: #000; padding: 2px 6px; border-radius: 4px; }
+        .mark-green { background-color: #00ff00; color: #000; padding: 2px 6px; border-radius: 4px; }
+        .text-red-note { color: #dc2626; font-size: 1.02rem; margin-top: 0.5rem; }
+        .negative-value { color: #ff0000 !important; font-weight: 900; text-shadow: 1px 1px 0px rgba(255,200,200,0.5); }
+        .tooltip-wrapper { position: static; display: inline-block; cursor: pointer; border-bottom: 2px dashed #ff0000; padding-bottom: 2px; }
+        .tooltip-box {
+            visibility: hidden; opacity: 0; position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%,-50%) scale(0.95);
+            width: 1800px !important; max-width: 98vw;
+            background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px;
+            padding: 3rem 4rem;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4),0 0 0 100vw rgba(0,0,0,0.2);
+            z-index: 9999; transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+            text-align: left; pointer-events: none;
+            color: #374151 !important; text-shadow: none !important; line-height: 1.6 !important;
+        }
+        .tooltip-box::after { display: none; }
+        .tooltip-box.active { visibility: visible; opacity: 1; transform: translate(-50%,-50%) scale(1); pointer-events: auto; }
+        .tooltip-box p,.tooltip-box h3,.tooltip-box div,.tooltip-box span,.tooltip-box ul,.tooltip-box li,.tooltip-box strong {
+            font-family: 'Noto Sans TC',sans-serif !important; font-size: 28px !important; font-weight: 700 !important; text-shadow: none !important;
+        }
+        .tooltip-box.tooltip-box-table3-align {
+            position: absolute; top: auto; left: 50%;
+            transform: translateX(-50%) scale(0.95); transform-origin: bottom center;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.25);
+        }
+        .tooltip-box.tooltip-box-table3-align.active { transform: translateX(-50%) scale(1); }
+        .tooltip-wrapper.relative { position: relative; }
+        .tooltip-box.tooltip-box-near {
+            position: absolute; bottom: -15px; top: auto; right: -10vw; left: auto;
+            transform: scale(0.95); transform-origin: bottom 85%;
+            box-shadow: -10px 15px 40px rgba(0,0,0,0.3);
+        }
+        .tooltip-box.tooltip-box-near.active { transform: scale(1); }
+        .tooltip-box.tooltip-box-near::after {
+            display: block; content: ''; position: absolute; bottom: 30px; right: 10vw; left: auto;
+            transform: translateX(50%); border-width: 12px; border-style: solid;
+            border-color: transparent transparent transparent #ffffff;
+        }
+        .tooltip-close-btn {
+            position: absolute; top: 1.5rem; right: 2.5rem; font-size: 3.5rem !important;
+            color: #9ca3af; cursor: pointer; transition: color 0.2s;
+            background: none; border: none; padding: 0; line-height: 1; font-family: Arial,sans-serif !important;
+        }
+        .tooltip-close-btn:hover { color: #4b5563; }
+    </style>
+</head>
+<body class="w-full h-full m-0 p-0 overflow-x-hidden">
+    <h1>
+        <svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+        </svg>
+        2026年部門品質目標執行進度
+    </h1>
+    <div class="container-glass">
+        <h2>2026品質目標</h2>
+        <table>
+            <thead><tr class="header-blue"><th width="10%">部門</th><th width="15%">類別</th><th width="45%">品質目標</th><th width="15%">目標值</th><th width="15%">執行率<br>(計算至 2026 年 6月)</th></tr></thead>
+            <tbody>
+                <tr><td rowspan="2" class="bg-blue-600 text-white dept-title">MKD</td><td class="bg-light-blue">客戶導向</td><td class="bg-light-blue text-left">客戶滿意度訪查 75 分以上。</td><td class="bg-light-blue">> 75分</td><td class="bg-light-blue">N/A</td></tr>
+                <tr><td class="bg-lighter-blue">行動導向</td><td class="bg-lighter-blue text-left">1.業務合約程序作業不合格項目件數<br>2.業務簽定合約程序作業合格率（每季檢核及年終檢討）</td><td class="bg-lighter-blue">&lt;= 1 項<br>> 90%</td><td class="bg-lighter-blue">0 項<br>100 %</td></tr>
+                <tr><td rowspan="2" class="bg-blue-600 text-white dept-title">PUD</td><td class="bg-light-blue">客戶導向</td><td class="bg-light-blue text-left">從PR到PO的申請作業時間為三個工作天，<br>應達90%以上(送總部核准則再加上14天)。</td><td class="bg-light-blue">> 90%</td><td class="bg-light-blue">96.67%</td></tr>
+                <tr><td class="bg-lighter-blue">行動導向</td><td class="bg-lighter-blue">N/A</td><td class="bg-lighter-blue">N/A</td><td class="bg-lighter-blue">N/A</td></tr>
+                <tr><td rowspan="2" class="bg-blue-600 text-white dept-title">ERD</td><td class="bg-light-blue">客戶導向</td><td class="bg-light-blue text-left">客戶滿意度訪查 75 分以上。</td><td class="bg-light-blue">> 75分</td><td class="bg-light-blue">N/A</td></tr>
+                <tr><td class="bg-lighter-blue">行動導向</td><td class="bg-lighter-blue text-left">工程進度落後不超過5%。</td><td class="bg-lighter-blue">&lt; 5%</td><td class="bg-lighter-blue">詳見各專案進度</td></tr>
+                <tr><td rowspan="2" class="bg-blue-600 text-white dept-title">FAD</td><td class="bg-light-blue">客戶導向</td><td class="bg-light-blue">N/A</td><td class="bg-light-blue">N/A</td><td class="bg-light-blue">N/A</td></tr>
+                <tr><td class="bg-lighter-blue">行動導向</td><td class="bg-lighter-blue text-left">應付帳款達成率(不含intra payable及員工payment)<br>目標值為85%</td><td class="bg-lighter-blue">85%</td><td class="bg-lighter-blue">100 %</td></tr>
+                <tr><td rowspan="2" class="bg-blue-600 text-white dept-title">HRD</td><td class="bg-light-blue">客戶導向</td><td class="bg-light-blue">N/A</td><td class="bg-light-blue">N/A</td><td class="bg-light-blue">N/A</td></tr>
+                <tr><td class="bg-lighter-blue">行動導向</td><td class="bg-lighter-blue text-left">2026教育訓練執行率90%以上。</td><td class="bg-lighter-blue">> 90%</td><td class="bg-lighter-blue">22.77 %</td></tr>
+                <tr><td rowspan="2" class="bg-blue-600 text-white dept-title">QAD</td><td class="bg-light-blue">客戶導向</td><td class="bg-light-blue text-left">業主對本公司之專案品質稽核開立不符合缺失報告<br>NCR在5項之內。</td><td class="bg-light-blue">&lt; 5 項</td><td class="bg-light-blue">0 項</td></tr>
+                <tr><td class="bg-lighter-blue">行動導向</td><td class="bg-lighter-blue text-left">工程專案內部稽核達成率90%以上。<br>(不含「維護案」&「備品案」)</td><td class="bg-lighter-blue">> 90%</td><td class="bg-lighter-blue">54.5%</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="container-glass">
+        <h2>各專案進度表 (1)</h2>
+        <table>
+            <thead><tr><th>項次</th><th>專案</th><th>業主</th><th>預定進度</th><th>實際進度</th><th>差異進度</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>San Ying (PSD)</td><td>DORTS</td><td>100%</td><td>99.97%</td><td>-0.03%</td></tr>
+                <tr><td rowspan="2">2</td><td>DORTS/R3-COM</td><td>DORTS</td><td>100 %</td><td>99.33%</td><td>-0.67%</td></tr>
+                <tr><td>CR385A</td><td>DORTS</td><td>100 %</td><td>98.58%</td><td>-1.42%</td></tr>
+                <tr><td>3</td><td>TYGL(COM)</td><td>DORTS</td><td>46.885%</td><td>46.625%</td><td>
+                    <div class="tooltip-wrapper" onclick="toggleTooltip(this)">-0.260%
+                        <div class="tooltip-box" style="width:1800px;max-width:98vw;max-height:88vh;overflow-y:auto;" onclick="event.stopPropagation()">
+                            <button class="tooltip-close-btn" onclick="closeTooltip(event,this)">×</button>
+                            <h3 style="color:#1e3a8a;border-bottom:2px solid #d1d5db;padding-bottom:12px;margin-bottom:24px;font-size:28px;font-weight:700;">TYGL（桃園綠線）專案進度落後原因歸納整理</h3>
+                            <p style="color:#dc2626;font-weight:700;font-size:28px;margin-bottom:16px;">導致專案產生實質性延宕（Delay）的根本原因：</p>
+                            <div style="background:#f3f4f6;padding:14px 20px;border-radius:8px;margin-bottom:28px;display:inline-block;color:#1a1a1a;border-left:4px solid #9ca3af;font-weight:700;font-size:28px;">外部因素：土建落後與業主消極</div>
+                            <ul class="list-none pl-0 space-y-8">
+                                <li>
+                                    <strong style="color:#dc2626;display:block;margin-bottom:12px;font-size:28px;font-weight:700;">1. 土建工程未如期交付（前置作業卡關）</strong>
+                                    <div style="padding-left:20px;border-left:4px solid #fca5a5;">
+                                        <p style="color:#1a1a1a;margin-bottom:12px;"><span style="color:#dc2626;font-weight:900;">現況：</span>依據原定里程碑，部分<span style="color:#dc2626;font-weight:900;">高架車站</span>及<span style="color:#dc2626;font-weight:900;">地下車站</span>交付日期已逾期，至今仍未交接。</p>
+                                        <p style="color:#1a1a1a;"><span style="color:#dc2626;font-weight:900;">影響：</span>另<span style="color:#dc2626;font-weight:900;">北七站</span>天花板進度落後影響「<span style="color:#dc2626;font-weight:900;">COM 通訊系統</span>」終端設備安裝與「<span style="color:#dc2626;font-weight:900;">PSD 月台門</span>」等設備完全無法進場施作，造成進度落後。</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <strong style="color:#dc2626;display:block;margin-bottom:12px;font-size:28px;font-weight:700;">2. EOT2（第二期工期展延）天數與範圍嚴重不足</strong>
+                                    <div style="padding-left:20px;border-left:4px solid #fca5a5;">
+                                        <p style="color:#1a1a1a;margin-bottom:12px;"><span style="color:#dc2626;font-weight:900;">範圍缺漏：</span>目前的 <span style="color:#dc2626;font-weight:900;">EOT2</span> 僅針對 <span style="color:#dc2626;font-weight:900;">Phase 1（第一階段）</span>進行部分考量。</p>
+                                        <p style="color:#1a1a1a;margin-bottom:12px;"><span style="color:#dc2626;font-weight:900;">天數不足：</span>核給的展延天數與實際土建展延的天數不符，導致時程表與現場真實狀況脫節。</p>
+                                        <div style="background:#fff7f7;border:2px solid #fca5a5;border-radius:10px;padding:16px 22px;margin-top:10px;">
+                                            <p style="color:#1d4ed8;font-weight:700;font-size:28px;">刻正辦理 <span style="font-weight:900;">EOT3</span>。</p>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </td></tr>
+                <tr><td>4</td><td>TYGL(SCADA)</td><td>DORTS</td><td>47.179%</td><td>52.056%</td><td>4.877%</td></tr>
+                <tr><td>5</td><td>TYGL(PSD)</td><td>DORTS</td><td>52.732%</td><td>47.281%</td><td>-5.451%</td></tr>
+                <tr><td>6</td><td>TYGL(AFC)</td><td>DORTS</td><td>35.661%</td><td>37.444%</td><td>1.783%</td></tr>
+            </tbody>
+        </table>
+        <div class="text-left mt-2">TYGL專案 Data Date：2026/6/30（EOT-02）</div>
+        <h2 class="mt-12">各專案進度表 (2)</h2>
+        <table>
+            <thead><tr><th>項次</th><th>專案</th><th>業主</th><th>預定進度</th><th>實際進度</th><th>差異進度</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>ME06A(COM)</td><td>RB</td><td>56.41%</td><td>60.99%</td><td>+4.58%</td></tr>
+                <tr><td>2</td><td>ME06A(SCADA)</td><td>RB</td><td>57.27%</td><td>62.78%</td><td>+5.51%</td></tr>
+                <tr><td>3</td><td>ME06A(PSD)</td><td>RB</td><td>50.44%</td><td>50.93%</td><td>+0.49%</td></tr>
+                <tr><td>4</td><td>ME06A(MMS)</td><td>RB</td><td>56.01%</td><td>58.32%</td><td>+2.31%</td></tr>
+            </tbody>
+        </table>
+        <div class="text-left mt-2">EOT-6+A23．機關頒暫行版 2</div>
+    </div>
+    <div class="container-glass">
+        <h2>各專案進度表 (3)</h2>
+        <table id="table-3">
+            <thead>
+                <tr class="header-gray"><th rowspan="2" width="30%">系統<br>System</th><th colspan="3">累計進度(%)<br>Accumulated Progress(%)</th></tr>
+                <tr class="header-gray"><th width="23%">預定<br>Planned</th><th width="23%">實際<br>Actual</th><th width="24%">差異(實-預)<br>Difference</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="mark-yellow">機電系統(2A+2B)</span><br><span class="mark-yellow">RKM01</span></td><td>38.580%</td><td>41.883%</td><td>3.303%</td></tr>
+                <tr><td><span class="mark-yellow">機電系統(2A)</span><br><span class="mark-yellow">RKM01</span></td><td>48.305%</td><td>50.727%</td><td>2.422%</td></tr>
+                <tr><td><span class="mark-yellow">機電系統(2B)</span><br><span class="mark-yellow">RKM01</span></td><td>6.207%</td><td>12.440%</td><td>6.233%</td></tr>
+                <tr><td>車輛系統 RST<br>(韓商現代樂鐵)</td><td>35.756%</td><td>40.715%</td><td>4.959%</td></tr>
+                <tr><td>供電系統 PSY<br>(韓商樂星電氣)</td><td>53.836%</td><td>52.963%</td><td>
+                    <div class="tooltip-wrapper" onclick="toggleTooltip(this)">-0.873%
+                        <div class="tooltip-box tooltip-box-table3-align" style="width:1800px;max-width:98vw;max-height:88vh;overflow-y:auto;" onclick="event.stopPropagation()">
+                            <button class="tooltip-close-btn" onclick="closeTooltip(event,this)">×</button>
+                            <h3 style="color:#1e3a8a;border-bottom:2px solid #d1d5db;padding-bottom:12px;margin-bottom:24px;font-size:28px;font-weight:700;">RKM01 進度落後原因與減緩對策</h3>
+                            <ul class="list-none pl-0 space-y-8">
+                                <li>
+                                    <strong style="color:#0f3d70;display:block;margin-bottom:12px;font-size:28px;font-weight:900;">RKM01・PHASE 2A</strong>
+                                    <div style="padding-left:20px;border-left:4px solid #93c5fd;">
+                                        <p style="color:#1a1a1a;margin-bottom:12px;font-size:28px;"><span style="color:#1e40af;font-weight:900;">01　RK2～RK6 土建交付日延遲</span></p>
+                                        <p style="color:#1a1a1a;font-size:28px;">依據機關指示（<span style="color:#1e40af;font-weight:900;">高工字第 1150003423 號</span>）與 RKC02A-2 標更新進場日，統包商已於 <span style="color:#1e40af;font-weight:900;">115 年 6 月 23 日</span>提送「<span style="color:#1e40af;font-weight:900;">陳述報告</span>」給 PCM 審查中；另同步準備 <span style="color:#1e40af;font-weight:900;">CBS Phase 2A 之 CBS EOT3</span> 進版，待內部意見一致後盡速提出。</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <strong style="color:#0f3d70;display:block;margin-bottom:12px;font-size:28px;font-weight:900;">RKM01・PHASE 2B</strong>
+                                    <div style="padding-left:20px;border-left:4px solid #93c5fd;">
+                                        <p style="color:#1a1a1a;margin-bottom:12px;font-size:28px;"><span style="color:#1e40af;font-weight:900;">01　機房交付進場落後</span></p>
+                                        <p style="color:#1a1a1a;margin-bottom:18px;font-size:28px;">依據原時程網圖（2B 階段 0 版），<span style="color:#1e40af;font-weight:900;">RK7 與 RK8</span> 進場日原定為 <span style="color:#dc2626;font-weight:900;">115 年 6 月 26 日</span>，惟尚未完成交付，後續辦理 <span style="color:#1e40af;font-weight:900;">EOT</span> 與 <span style="color:#1e40af;font-weight:900;">CBS</span> 進版。</p>
+                                        <p style="color:#1a1a1a;margin-bottom:12px;font-size:28px;"><span style="color:#1e40af;font-weight:900;">02　供電系統 BSS7 施工進度落後</span></p>
+                                        <p style="color:#1a1a1a;margin-bottom:18px;font-size:28px;">供電系統因在 <span style="color:#1e40af;font-weight:900;">BSS7</span> 的施工進度落後，目前積極<span style="color:#dc2626;font-weight:900;">趲趕</span>中。</p>
+                                        <p style="color:#1a1a1a;margin-bottom:12px;font-size:28px;"><span style="color:#1e40af;font-weight:900;">03　自動閘門（AFC）製造排程</span></p>
+                                        <p style="color:#1a1a1a;font-size:28px;">依據 RLM01 標與 RKM01 標自動閘門形式討論會議結論（<span style="color:#1e40af;font-weight:900;">捷高字第 1140007579 號</span>），配合自動閘門延伸線一致性設計，RK2A 自動閘門將待 <span style="color:#1e40af;font-weight:900;">RLM01 自動收費系統原型機測試</span>完成後進行製造。</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </td></tr>
+                <tr><td>號誌系統 SIG<br>(德商西門子)</td><td>57.059%</td><td>59.034%</td><td>1.975%</td></tr>
+                <tr><td><span class="mark-green">通訊系統 COM</span><br><span class="mark-green">(台灣新鈳)</span></td><td>56.763%</td><td>64.611%</td><td>7.848%</td></tr>
+                <tr><td><span class="mark-green">自動收費系統 AFC</span><br><span class="mark-green">(新加坡科技)</span></td><td>55.330%</td><td>54.025%</td><td>-1.305%</td></tr>
+                <tr><td><span class="mark-green">月臺門系統 PSD</span><br><span class="mark-green">(台灣新鈳)</span></td><td>52.212%</td><td>52.773%</td><td>0.561%</td></tr>
+            </tbody>
+        </table>
+        <div class="text-red-note text-left font-bold">RKM01 2B階段之S-Curve 暫行版在115/04/28 獲機關核定(高市捷系字第11531382300號)。</div>
+        <div class="text-left mt-2">專案 Data Date：2026/6/30（EOT-02）</div>
+        <h2 class="mt-12">各專案進度表 (4)</h2>
+        <table id="table-4">
+            <thead>
+                <tr class="header-gray"><th rowspan="2" width="30%">系統<br>System</th><th colspan="3">累計進度(%)<br>Accumulated Progress(%)</th></tr>
+                <tr class="header-gray"><th width="23%">預定<br>Planned</th><th width="23%">實際<br>Actual</th><th width="24%">差異(實-預)<br>Difference</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="mark-yellow">機電系統</span><br><span class="mark-yellow">YM01</span></td><td>21.053%</td><td>23.790%</td><td>2.737%</td></tr>
+                <tr><td>車輛系統 RST<br>(瑞士商施泰德)</td><td>34.323%</td><td>28.159%</td><td>
+                    <div class="tooltip-wrapper" onclick="toggleTooltip(this)">-6.164%
+                        <div class="tooltip-box" onclick="event.stopPropagation()">
+                            <button class="tooltip-close-btn" onclick="closeTooltip(event,this)">×</button>
+                            <h3 class="text-[#1e3a8a] border-b-2 border-gray-300 pb-3 mb-5 whitespace-nowrap">YM 專案進度落後原因歸納整理</h3>
+                            <ul class="list-none pl-0 space-y-7">
+                                <li>
+                                    <strong class="text-blue-700 block mb-3">※ <span style="color:#0f3d70;font-weight:900;">RST 車輛系統</span></strong>
+                                    <div class="pl-5 border-l-4 border-blue-300"><p class="text-gray-700">車輛系統的期末設計文件尚有 <span style="color:#dc2626;font-weight:900;">33 份 N2</span>，持續與審查者召開會議進行審查意見討論，以利<span style="color:#dc2626;font-weight:900;">趲趕進度</span>。</p></div>
+                                </li>
+                                <li>
+                                    <strong class="text-blue-700 block mb-3">※ <span style="color:#0f3d70;font-weight:900;">SIG 號誌系統</span></strong>
+                                    <div class="pl-5 border-l-4 border-blue-300"><p class="text-gray-700">設計進度受<span style="color:#dc2626;font-weight:900;">土建及軌道相關界面資料提供延宕</span>影響，部分作業無法依原訂計畫（CBS 0 版）如期推展。已於 <span style="color:#dc2626;font-weight:900;">6 月 3 日</span>透過 ICD SIG-YT1-001 取得軌道定線相關資料，現正積極檢核資料完整性與適用性。經確認此屬<span style="color:#dc2626;font-weight:900;">不可歸責於機電廠商</span>狀況，達成<span style="color:#dc2626;font-weight:900;">暫免發文追究</span>之共識。</p></div>
+                                </li>
+                                <li>
+                                    <strong class="text-blue-700 block mb-3">※ <span style="color:#0f3d70;font-weight:900;">PSY 供電系統</span></strong>
+                                    <div class="pl-5 border-l-4 border-blue-300"><p class="text-gray-700">DDR 已全數完成，FDR 亦已全數達 <span style="color:#dc2626;font-weight:900;">N2 以上</span>，持續與審查者召開會議進行審查意見討論，以利<span style="color:#dc2626;font-weight:900;">趲趕進度</span>。</p></div>
+                                </li>
+                                <li>
+                                    <strong class="text-blue-700 block mb-3">※ <span style="color:#0f3d70;font-weight:900;">BSS 土建及設施機電</span></strong>
+                                    <div class="pl-5 border-l-4 border-blue-300"><p class="text-gray-700">目前尚未進行都市計畫與五大管線外審作業，待審查完成後即可配合進版核定。施工相關計畫書送審中，預計 <span style="color:#dc2626;font-weight:900;">7 月初</span>完成圍籬設置與 CCTV 安裝，<span style="color:#dc2626;font-weight:900;">10 月底前</span>進行地盤改良工程，預計 <span style="color:#dc2626;font-weight:900;">116 年上半年</span>完成地下結構。</p></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </td></tr>
+                <tr><td>號誌系統 SIG<br>(德商西門子)</td><td>7.333%</td><td>0.706%</td><td>-6.627%</td></tr>
+                <tr><td><span class="mark-green">中央監控及資料擷取系統 SCADA</span><br><span class="mark-green">(台灣新鈳)</span></td><td>6.319%</td><td>22.933%</td><td>16.613%</td></tr>
+                <tr><td>供電系統 PSY<br>(韓商樂星電氣)</td><td>11.159%</td><td>9.643%</td><td>-1.516%</td></tr>
+                <tr><td><span class="mark-green">通訊系統 COM</span><br><span class="mark-green">(台灣新鈳)</span></td><td>33.391%</td><td>38.861%</td><td>5.470%</td></tr>
+                <tr><td><span class="mark-green">自動收費系統 AFC</span><br><span class="mark-green">(新加坡科技)</span></td><td>21.748%</td><td>27.195%</td><td>5.447%</td></tr>
+                <tr><td><span class="mark-green">月臺門系統 PSD</span><br><span class="mark-green">(新加坡科技)</span></td><td>8.741%</td><td>8.967%</td><td>0.226%</td></tr>
+                <tr><td><span class="mark-green">機廠維修設備及特種車輛、救援設備 DEQ</span><br><span class="mark-green">(台灣新鈳)</span></td><td>14.249%</td><td>14.552%</td><td>0.303%</td></tr>
+                <tr><td><span class="mark-green">鳥松機廠與主變電站土建及設施機電工程 DCV&BSS</span><br><span class="mark-green">(台灣新鈳)</span></td><td>19.964%</td><td>18.704%</td><td>-1.260%</td></tr>
+            </tbody>
+        </table>
+        <div class="text-left mt-2">專案 Data Date：2026/6/30（EOT-01）</div>
+        <h2 class="mt-12">各專案進度表 (5)</h2>
+        <table>
+            <thead>
+                <tr class="header-gray"><th rowspan="2" width="30%">系統<br>System</th><th colspan="3">累計進度(%)<br>Accumulated Progress(%)</th></tr>
+                <tr class="header-gray"><th width="23%">預定<br>Planned</th><th width="23%">實際<br>Actual</th><th width="24%">差異(實-預)<br>Difference</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="mark-yellow">機電系統</span><br><span class="mark-yellow">RLM01</span></td><td>16.352%</td><td>19.779%</td><td>3.427%</td></tr>
+                <tr><td>車輛系統<br>(韓商現代樂鐵)</td><td>10.382%</td><td>15.377%</td><td>4.995%</td></tr>
+                <tr><td>號誌系統(含行車監控)<br>(德商西門子)</td><td>14.616%</td><td>20.214%</td><td>5.598%</td></tr>
+                <tr><td>供電系統<br>(韓商樂星電氣)</td><td>18.453%</td><td>21.504%</td><td>3.051%</td></tr>
+                <tr><td><span class="mark-green">通訊系統(含中央監控及資料擷取系統(SCADA)</span><br><span class="mark-green">(台灣新鈳)</span></td><td>19.908%</td><td>21.533%</td><td>1.625%</td></tr>
+                <tr><td><span class="mark-green">月臺門系統</span><br><span class="mark-green">(台灣新鈳)</span></td><td>17.526%</td><td>17.547%</td><td>0.021%</td></tr>
+                <tr><td><span class="mark-green">自動收費系統</span><br><span class="mark-green">(新加坡科技)</span></td><td>17.135%</td><td>17.359%</td><td>0.224%</td></tr>
+                <tr><td><span class="mark-green">機廠維修設備</span><br><span class="mark-green">(新加坡科技)</span></td><td>18.348%</td><td>20.008%</td><td>1.660%</td></tr>
+                <tr><td>能源調度中心土建及設施機電工程(江豐營造)</td><td>18.421%</td><td>23.011%</td><td>
+                    <div class="tooltip-wrapper relative" onclick="toggleTooltip(this)">4.590%
+                        <div class="tooltip-box tooltip-box-near" onclick="event.stopPropagation()">
+                            <button class="tooltip-close-btn" onclick="closeTooltip(event,this)">×</button>
+                            <h3 class="text-[#1e3a8a] border-b-2 border-gray-300 pb-3 mb-6 whitespace-nowrap">RLM專案的進度落後原因歸納整理</h3>
+                            <ul class="list-none pl-0 space-y-6">
+                                <li><strong class="text-blue-700 block mb-3">※<span style="color:#dc2626;font-weight:900;">BSS9</span> 土建及設施機電工程：</strong><div class="pl-5 border-l-4 border-blue-300"><p class="text-gray-700"><span style="color:#dc2626;font-weight:900;">BCV-C標</span>原訂應於<span style="color:#dc2626;font-weight:900;">115/02/28</span>歸還<span style="color:#dc2626;font-weight:900;">BSS9</span>用地，惟經過<span style="color:#dc2626;font-weight:900;">115/03/02</span>及<span style="color:#dc2626;font-weight:900;">115/03/13</span>兩次會勘後，<span style="color:#dc2626;font-weight:900;">C標仍無法將用地清除至原交地高程</span>，後經<span style="color:#dc2626;font-weight:900;">115/04/14</span>用地續借會勘後，結論續借C標至<span style="color:#dc2626;font-weight:900;">115/08/01</span>返還用地，待<span style="color:#dc2626;font-weight:900;">網圖進版調整原訂作業期程</span>。</p></div></li>
+                            </ul>
+                        </div>
+                    </div>
+                </td></tr>
+            </tbody>
+        </table>
+        <div class="text-left mt-2">專案 Data Date：2026/6/30（EOT-01）</div>
+    </div>
+    <script>
+        function _reportH(){const h=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);if(window.parent!==window)window.parent.postMessage({type:'iframeH',h:h},'*');}
+        window.addEventListener('load',function(){_reportH();setTimeout(_reportH,600);setTimeout(_reportH,1800);setTimeout(_reportH,4000);});
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('td').forEach(cell => {
+                const text = cell.textContent.trim();
+                if (text.startsWith('-') && /\\d/.test(text)) cell.classList.add('negative-value');
+            });
+        });
+        function toggleTooltip(element) {
+            const tooltipBox = element.querySelector('.tooltip-box');
+            document.querySelectorAll('.tooltip-box.active').forEach(box => { if (box !== tooltipBox) { box.classList.remove('active'); box.style.bottom = ''; } });
+            const isActivating = !tooltipBox.classList.contains('active');
+            tooltipBox.classList.toggle('active');
+            if (isActivating && tooltipBox.classList.contains('tooltip-box-table3-align')) {
+                const table3 = document.getElementById('table-3');
+                const container = tooltipBox.closest('.container-glass');
+                if (table3 && container) {
+                    const tableRect = table3.getBoundingClientRect();
+                    const containerRect = container.getBoundingClientRect();
+                    tooltipBox.style.bottom = (containerRect.bottom - tableRect.bottom) + 'px';
+                }
+            } else { tooltipBox.style.bottom = ''; }
+        }
+        function closeTooltip(event, btnElement) {
+            event.stopPropagation();
+            const tooltipBox = btnElement.closest('.tooltip-box');
+            tooltipBox.classList.remove('active'); tooltipBox.style.bottom = '';
+        }
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('.tooltip-wrapper')) {
+                document.querySelectorAll('.tooltip-box.active').forEach(box => { box.classList.remove('active'); box.style.bottom = ''; });
+            }
+        });
+    <\/script>
+</body>
+</html>`;
+    const blob = new Blob([html], { type: 'text/html' });
+    _blobUrl = URL.createObjectURL(blob);
+    openTaskBoard(_blobUrl, '部門品質目標執行進度');
+  }
+  // ── HOME 動畫：雙影片轉場與玻璃資訊卡（邏輯完全保留）──
+  (function initHomeHero() {
+    const videoB = document.getElementById('homeVideoB');
+    const scanBeam = document.getElementById('homeScanBeam');
+    const flashBurst = document.getElementById('homeFlashBurst');
+    const stage = document.getElementById('homeStage');
+    const hero = document.getElementById('hero');
+    const skipBtn = document.getElementById('homeSkipBtn');
+    const glassCard = document.getElementById('homeGlassCard');
+    const glassEls = [
+      document.getElementById('homeGlassTag'),
+      document.getElementById('homeGlassLogo'),
+      document.getElementById('homeGlassHeading'),
+      document.getElementById('homeGlassBody')
+    ];
+    const glassDivider = document.getElementById('homeGlassDivider');
+    const heroEls = [
+      document.getElementById('homeEyebrow'),
+      document.getElementById('homeTitle'),
+      document.getElementById('homeActions')
+    ];
+    const titleLines = Array.from(document.querySelectorAll('#homeTitle .ht-line'));
+    if (!videoB || !stage || typeof gsap === 'undefined') return;
+    let introTL = null;
+    let loopTimer = null;
+    function fitHomeStage() {
+      const rect = hero.getBoundingClientRect();
+      const baseW = window.innerWidth < 768 ? 1280 : 1920;
+      const baseH = window.innerWidth < 768 ? 720  : 1080;
+      const s = Math.max(rect.width / baseW, rect.height / baseH);
+      const ox = (rect.width  - baseW * s) / 2;
+      const oy = (rect.height - baseH * s) / 2;
+      stage.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ')';
+    }
+    function setInitial() {
+      if (loopTimer) { loopTimer.kill(); loopTimer = null; }
+      if (introTL)   { introTL.kill();  introTL = null;  }
+      videoB.pause();
+      gsap.set(videoB,       { opacity: 0, scale: 1.0, clipPath: 'inset(0% 0% 0% 0%)' });
+      gsap.set([scanBeam, flashBurst], { opacity: 0 });
+      gsap.set(glassCard,    { opacity: 0, x: 50 });
+      gsap.set(glassEls,     { opacity: 0, y: 10 });
+      gsap.set(glassDivider, { opacity: 0, scaleX: 0 });
+      gsap.set(heroEls,      { opacity: 0, y: 20 });
+      gsap.set(heroEls[1],   { opacity: 1, y: 0 });
+      gsap.set(titleLines,   { opacity: 0, y: 40 });
+      gsap.set(skipBtn,      { opacity: 1 });
+    }
+    function buildIntroTimeline() {
+      const tl = gsap.timeline({
+        onComplete: function() {
+          gsap.to(skipBtn, { opacity: 0, duration: 0.5 });
+          loopTimer = gsap.delayedCall(1.8, restartLoop);
+        }
+      });
+      tl.call(function(){ videoB.muted = true; videoB.play().catch(function(){}); }, [], 0);
+      tl.set(videoB, { opacity: 1, scale: 1.1, clipPath: 'inset(50% 0% 50% 0%)' }, 0.05);
+      tl.to(videoB, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.2, ease: 'expo.out' }, 0.05);
+      tl.to(flashBurst, { opacity: 0.35, duration: 0.04 }, 0.20).to(flashBurst, { opacity: 0, duration: 0.18 }, 0.24);
+      tl.set(scanBeam, { opacity: 1, left: '-42%' }, 0.22)
+        .to(scanBeam, { left: '130%', duration: 0.8, ease: 'power2.inOut',
+            onComplete: function(){ gsap.set(scanBeam, { opacity: 0 }); } }, 0.22);
+      tl.to(flashBurst, { opacity: 0.42, duration: 0.04 }, 0.70).to(flashBurst, { opacity: 0, duration: 0.20 }, 0.74);
+      tl.to(heroEls[0], { opacity: 1, y: 0, duration: 0.5 }, 0.85);
+      tl.to(titleLines, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.18 }, 1.00);
+      tl.to(glassCard,  { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out' }, 1.30);
+      tl.to([glassEls[0], glassEls[1]], { opacity: 1, y: 0, duration: 0.45 }, 1.75);
+      tl.to(glassDivider, { opacity: 1, scaleX: 1, duration: 0.6 }, 1.93);
+      tl.to(heroEls[2],   { opacity: 1, y: 0, duration: 0.6 }, 2.15);
+      tl.to(glassEls[2],  { opacity: 1, y: 0, duration: 0.6 }, 2.07);
+      tl.to(glassEls[3],  { opacity: 1, y: 0, duration: 0.55 }, 2.37);
+      return tl;
+    }
+    function restartLoop() {
+      const outTL = gsap.timeline({ onComplete: playAgain });
+      outTL.to(heroEls,   { opacity: 0, y: -14, duration: 0.4, stagger: 0.06, ease: 'power2.in' });
+      outTL.to(glassCard, { opacity: 0, x: 48,  duration: 0.4, ease: 'power2.in' }, '-=0.28');
+      outTL.to(videoB,    { opacity: 0, duration: 0.5 }, '-=0.25');
+    }
+    function playAgain() { setInitial(); introTL = buildIntroTimeline(); }
+    window.homeSkipIntro = function() {
+      if (loopTimer) { loopTimer.kill(); loopTimer = null; }
+      if (introTL)   { introTL.kill();  introTL = null;  }
+      videoB.muted = true;
+      videoB.play().catch(function(){});
+      gsap.set(videoB,       { opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)', filter: 'blur(0px)', rotationY: 0 });
+      gsap.set([scanBeam, flashBurst], { opacity: 0 });
+      gsap.set(glassCard,    { opacity: 1, x: 0 });
+      gsap.set(glassEls,     { opacity: 1, y: 0 });
+      gsap.set(glassDivider, { opacity: 1, scaleX: 1 });
+      gsap.set(heroEls,      { opacity: 1, y: 0 });
+      gsap.set(titleLines,   { opacity: 1, y: 0 });
+      gsap.set(skipBtn,      { opacity: 0 });
+      loopTimer = gsap.delayedCall(2.0, restartLoop);
+    };
+    fitHomeStage();
+    window.addEventListener('resize', fitHomeStage);
+    window.addEventListener('load', function() {
+      setInitial();
+      videoB.muted = true;
+      videoB.load();
+      introTL = buildIntroTimeline();
+      setTimeout(function(){
+        if (parseFloat(getComputedStyle(heroEls[1]).opacity) < 0.5) window.homeSkipIntro();
+      }, 9000);
+    });
+  })();
+  // ──一頁式：自動渲染所有主題為內嵌 iframe ──
+  (function renderAllInline() {
+    // 各主題保底高度（Tailwind CDN 異步載入前的占位）
+    const inlineMap = {
+      '部門品質目標執行進度': { id: 'section-kpi',       minH: 6000 },
+      '不符合與矯正行動':     { id: 'section-ncr',       minH: 800  },
+      '任務看板':             { id: 'section-task',      minH: 1800 },
+      '風險控管措施':         { id: 'section-risk',      minH: 3000 },
+      '感謝收看':             { id: 'section-thankyou',  minH: 1200 },
+    };
+    // 接收 iframe 自行回報的高度
+    window.addEventListener('message', function(e) {
+      if (!e.data || e.data.type !== 'iframeH') return;
+      const frames = document.querySelectorAll('.inline-section-frame iframe');
+      frames.forEach(function(fr) {
+        if (fr.contentWindow === e.source) {
+          const floor = parseInt(fr.dataset.minH || 400);
+          const newH = Math.max((e.data.h || 0) + 80, floor);
+          fr.style.height = newH + 'px';
+        }
+      });
+    });
+    function attachIframe(containerId, blobUrl, isWish, minH) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = blobUrl;
+      iframe.scrolling = 'no';
+      iframe.style.cssText = 'width:100%;border:none;display:block;overflow:hidden;';
+      if (isWish) {
+        iframe.style.height = Math.min(window.innerWidth * 0.5625, window.innerHeight) + 'px';
+      } else {
+        const floorH = minH || 2000;
+        iframe.dataset.minH = floorH;
+        iframe.style.height = floorH + 'px'; // 保底高度
+        function tryResize(fr) {
+          try {
+            const doc = fr.contentDocument || fr.contentWindow.document;
+            const h = Math.max(
+              doc.documentElement.scrollHeight || 0,
+              doc.documentElement.offsetHeight || 0,
+              doc.body ? doc.body.scrollHeight : 0,
+              doc.body ? doc.body.offsetHeight : 0
+            );
+            const floor = parseInt(fr.dataset.minH || 400);
+            if (h > 200) fr.style.height = Math.max(h + 80, floor) + 'px';
+          } catch(e) {}
+        }
+        iframe.addEventListener('load', function() {
+          const fr = this;
+          tryResize(fr);
+          setTimeout(function(){ tryResize(fr); }, 800);
+          setTimeout(function(){ tryResize(fr); }, 2000);
+          setTimeout(function(){ tryResize(fr); }, 4000);
+        });
+      }
+      container.appendChild(iframe);
+    }
+    const origOpen = openTaskBoard;
+    window.openTaskBoard = function(url, title) {
+      const cfg = inlineMap[title];
+      if (cfg) attachIframe(cfg.id, url, !!cfg.wish, cfg.minH);
+      // 不開 overlay
+    };
+    openKPIPage();
+    openNCRPage();
+    openTaskPage();
+    openRiskPage();
+    openThankYouPage();
+    window.openTaskBoard = origOpen;
+    // 臨時動議：直接 inline HTML
+    const motionEl = document.getElementById('section-motion');
+    if (motionEl) {
+      motionEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;padding:80px 24px;background:#f8fafc;"><p style="font-family:\'Noto Sans TC\',sans-serif;font-size:52px;font-weight:900;color:#1a1a1a;letter-spacing:0.15em;text-align:center;">本月無臨時動議</p></div>';
+    }
+  })();
+  /* ── ZOOM ── */
+  const ZOOM_STEP = 0.1, ZOOM_MIN = 0.5, ZOOM_MAX = 2.0;
+  let currentZoom = 1.0;
+  const zoomWrapper  = document.getElementById('zoom-wrapper');
+  const zoomPctEl    = document.getElementById('zoomPct');
+  const zoomInBtn    = document.getElementById('zoomIn');
+  const zoomOutBtn   = document.getElementById('zoomOut');
+  const zoomResetBtn = document.getElementById('zoomReset');
+  function applyZoom(z) {
+    currentZoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
+    zoomWrapper.style.transform = 'scale(' + currentZoom + ')';
+    zoomWrapper.style.transformOrigin = 'top left';
+    zoomWrapper.style.width = (100 / currentZoom) + '%';
+    // body.style.height removed: caused sticky header to lose containing block after iframes loaded
+    zoomPctEl.textContent = Math.round(currentZoom * 100) + '%';
+    zoomInBtn.disabled  = currentZoom >= ZOOM_MAX;
+    zoomOutBtn.disabled = currentZoom <= ZOOM_MIN;
+    zoomResetBtn.style.color = currentZoom !== 1 ? 'var(--primary)' : '';
+  }
+  zoomInBtn.addEventListener('click',    () => applyZoom(currentZoom + ZOOM_STEP));
+  zoomOutBtn.addEventListener('click',   () => applyZoom(currentZoom - ZOOM_STEP));
+  zoomResetBtn.addEventListener('click', () => applyZoom(1.0));
+  applyZoom(1.0);
+  /* ── Glass card border beam ── */
+  (function () {
+    var beamAnims = [];
+    function initCardBeam() {
+      beamAnims.forEach(function(a){ a.kill(); });
+      beamAnims = [];
+      var card = document.getElementById('homeGlassCard');
+      if (!card) return;
+      var svg = card.querySelector('.card-border-beam-svg');
+      if (!svg || typeof gsap === 'undefined') return;
+      var w = card.offsetWidth, h = card.offsetHeight;
+      if (!w || !h) return;
+      var perimeter = 2 * (w + h);
+      svg.setAttribute('viewBox', '0 0 ' + (w + 2) + ' ' + (h + 2));
+      var configs = [
+        { sel: '.cbr-trail', len: 120, stroke: 'rgba(0,200,255,0.12)', sw: 8,   fil: 'blur(6px)' },
+        { sel: '.cbr-mid',   len: 70,  stroke: 'rgba(0,200,255,0.65)', sw: 2,   fil: 'drop-shadow(0 0 5px rgba(0,200,255,0.8))' },
+        { sel: '.cbr-core',  len: 28,  stroke: '#ffffff',               sw: 1.5, fil: 'drop-shadow(0 0 3px #00c8ff) drop-shadow(0 0 10px #00c8ff) drop-shadow(0 0 20px rgba(0,200,255,0.6))' },
+      ];
+      configs.forEach(function(cfg) {
+        var rect = svg.querySelector(cfg.sel);
+        if (!rect) return;
+        rect.setAttribute('width', w);
+        rect.setAttribute('height', h);
+        rect.setAttribute('fill', 'none');
+        rect.setAttribute('stroke', cfg.stroke);
+        rect.setAttribute('stroke-width', cfg.sw);
+        rect.style.filter = cfg.fil;
+        rect.style.strokeDasharray  = cfg.len + ' ' + (perimeter - cfg.len);
+        rect.style.strokeDashoffset = '0';
+        beamAnims.push(
+          gsap.to(rect, { strokeDashoffset: -perimeter, duration: 4, ease: 'none', repeat: -1 })
+        );
+      });
+    }
+    setTimeout(initCardBeam, 200);
+    window.addEventListener('resize', initCardBeam);
+  })();
+  /* ──感謝收看 scroll ── */
+  function scrollToThankyou() {
+    const el = document.getElementById('section-thankyou');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+</body>
+</html>
